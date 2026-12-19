@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jelajah Bumi</title>
+<meta name="claude:search" content="Game belajar Kebumian berbahasa Indonesia. Pemain menjelajahi peta level, membaca kartu materi bergambar, memainkan simulasi, lalu mengerjakan kuis dan misi boss untuk mengumpulkan XP, bintang, dan lencana. Bertema tanah, laut, dan langit.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="logo" data-go="peta">Jelajah Bumi</button>
+  <button class="nav" data-go="peta" id="nPeta">Peta</button>
+  <button class="nav" data-go="skor" id="nSkor">Skor &amp; lencana</button>
+  <div class="xp"><span id="xpT"></span><div><i id="xpB"></i></div></div>
+</header>
+<main id="app"></main>
+<div id="pop" role="tooltip" hidden></div>
+<div id="toast" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/materi/level-01.js"></script>
+<script src="js/materi/level-02.js"></script>
+<script src="js/materi/level-03.js"></script>
+<script src="js/materi/level-04.js"></script>
+<script src="js/materi/level-05.js"></script>
+<script src="js/materi/level-06.js"></script>
+<script src="js/simulasi/alat.js"></script>
+<script src="js/simulasi/level-01.js"></script>
+<script src="js/simulasi/level-02.js"></script>
+<script src="js/simulasi/level-03.js"></script>
+<script src="js/simulasi/level-04.js"></script>
+<script src="js/simulasi/level-05-06.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
