@@ -1,0 +1,68 @@
+Object.assign(ISTILAH,{
+ 'Big Bang':'Teori bahwa alam semesta mengembang dari keadaan sangat panas dan rapat, ±13,8 miliar tahun lalu.',
+ 'pergeseran merah':'Memanjangnya gelombang cahaya dari benda yang menjauh, sehingga tampak lebih merah.',
+ 'planet kerdil':'Benda bulat yang mengorbit Matahari tetapi belum membersihkan lingkungan orbitnya. Contohnya Pluto.',
+ 'elongasi':'Sudut antara planet dan Matahari dilihat dari Bumi.',
+ 'oposisi':'Saat planet berada di arah berlawanan dengan Matahari, elongasinya 180°.',
+ 'konjungsi':'Saat planet tampak searah dengan Matahari, elongasinya 0°.',
+ 'inklinasi':'Kemiringan bidang orbit terhadap bidang acuan, biasanya ekliptika.',
+ 'perihelion':'Titik orbit yang paling dekat dengan Matahari. Lawannya aphelion, yang paling jauh.',
+ 'nebula':'Awan gas dan debu di antara bintang-bintang.',
+ 'megaparsek':'Satuan jarak antargalaksi (Mpc), yaitu sejuta parsek atau 3,26 juta tahun cahaya.'
+});
+CHAPTER.A1={
+ judul:'Sistem dan Evolusi Tata Surya',
+ cerita:{j:'Tiket kelas ekonomi ke angkasa',
+  t:['Langit setelah badai sangat jernih. Di tanjung itu, sebuah roket tua sedang mengisi bahan bakar, dan pilotnya kekurangan satu awak.',
+     '"Syaratnya cuma satu," katanya. "Hafal alamat rumah kita di alam semesta. Awak sebelumnya salah belok di Saturnus."',
+     'Tugasmu: kenali isi tata surya sebelum hitungan mundur selesai.'],
+  m:'Kursiku dekat jendela. Aku sudah minta dari era Kambrium.'},
+ kartu:[
+  {j:'Awal dari segalanya',m:'Umurnya 13,8 miliar tahun, dan masih terus melar. Bukan cuma kamu.',
+   t:'Menurut teori **[[Big Bang]]**, alam semesta mengembang dari keadaan sangat panas dan rapat ±13,8 miliar tahun lalu. Buktinya ada tiga: [[pergeseran merah]] galaksi, radiasi latar kosmik 2,73 K, serta kelimpahan hidrogen ±75% dan helium ±25%.',
+   g:sv(`<path d="M20 85L300 20v130z" fill="#14302e"/><circle cx="20" cy="85" r="7" fill="#f0ad2c"/><g fill="#fff">${Array.from({length:26},(_,i)=>{const X=70+i*47%220,s=(X-20)*.2;return `<circle cx="${X}" cy="${(85+((i*31%20)/10-1)*s).toFixed(1)}" r="${1.5+i%3}"/>`}).join('')}</g>${tx(20,124,'±13,8 miliar','start')}${tx(20,140,'tahun lalu','start')}${tx(300,166,'sekarang','end')}`)},
+  {j:'Galaksi yang menjauh',m:'Makin jauh galaksinya, makin cepat perginya. Jangan diambil hati.',
+   t:'Hukum Hubble: **v = H₀ × d**, dengan H₀ ≈ 70 km/s per [[megaparsek]]. Galaksi yang menjauh 2.100 km/s berarti berjarak 2.100 ÷ 70 = **30 Mpc**. Isi alam semesta hanya ±5% materi biasa, sisanya materi gelap ±27% dan energi gelap ±68%.',
+   g:sv(`<rect x="10" y="50" width="204" height="56" fill="#14302e"/><rect x="214" y="50" width="81" height="56" fill="#4c6562"/><rect x="295" y="50" width="15" height="56" fill="#f0ad2c"/>${tx(112,83,'energi gelap 68%','middle','#fff')}${tx(254,83,'gelap 27%','middle','#fff')}${tx(310,128,'kuning: materi biasa 5%','end')}${tx(160,32,'isi alam semesta')}`)},
+  {j:'Lahirnya keluarga Matahari',m:'Banyak teorinya, semua meyakinkan. Yang bertahan: awan berputar.',
+   t:'Teori **nebula** (Kant, Laplace) menjadi dasar teori modern: awan berputar lalu memipih. Debu menjadi [[planetesimal]], lalu protoplanet. Di dalam [[garis beku]] lahir planet batuan, di luarnya planet raksasa. **Bulan** paling mungkin lahir dari tumbukan besar dengan **Theia**.',
+   g:tb([['Nebula','Kant, Laplace'],['Planetesimal','Chamberlin, Moulton'],['Pasang surut','Jeans, Jeffreys'],['Bintang kembar','Lyttleton'],['Awan debu','Weizsäcker, Kuiper']])},
+  {j:'Syarat jadi planet',m:'Pluto gagal di syarat ketiga. Sampai sekarang belum bisa move on.',
+   t:'Ada tiga syarat (IAU 2006): mengorbit Matahari, cukup masif sehingga hampir bulat, dan **membersihkan lingkungan orbitnya**. Pluto gagal di syarat ketiga, jadi masuk **[[planet kerdil]]** bersama Ceres, Eris, Haumea, dan Makemake.',
+   g:al(['Mengorbit Matahari','Hampir bulat','Orbitnya bersih: planet!'])},
+  {j:'Delapan bersaudara',m:'Saturnus lebih ringan dari air. Secara teori ia mengapung, asal embernya muat.',
+   t:'**Terestrial**: Merkurius, Venus, Bumi, Mars, tersusun dari batuan. **Jovian**: Jupiter dan Saturnus (gas), Uranus dan Neptunus (es). Venus terpanas (±465 °C), Jupiter terbesar, dan Uranus berguling di orbitnya. Densitas Saturnus hanya 0,69 g/cm³, lebih kecil daripada air.',
+   g:sv(`<path d="M0 0h320v170H0z" fill="#14302e"/><path d="M0 46a40 40 0 010 80z" fill="#f0ad2c"/>${[[54,4,'#b9c8c2','Mer'],[76,7,'#e3c39c','Ven'],[104,7,'#7fb7c9','Bum'],[130,5,'#b23a2e','Mar'],[168,21,'#d9a066','Jup'],[218,17,'#e3c39c','Sat'],[260,11,'#b9d6de','Ura'],[296,11,'#14708c','Nep']].map((a,i)=>`<circle cx="${a[0]}" cy="86" r="${a[1]}" fill="${a[2]}"/>${tx(a[0],i%2?132:48,a[3],'middle','#fff')}`).join('')}<ellipse cx="218" cy="86" rx="28" ry="6" fill="none" stroke="#f0dcc4" stroke-width="2"/>`)},
+  {j:'Sisa bahan bangunan',m:'Selesai bikin planet, sisanya nggak dibereskan. Khas proyek besar.',
+   t:'**Sabuk asteroid** ada di 2,1–3,3 [[SA]], di antara Mars dan Jupiter. **Sabuk Kuiper** di 30–50 SA. **Awan Oort** jauh di luar, ±2.000–100.000 SA. Batu di angkasa disebut meteoroid, yang menyala di atmosfer **meteor**, dan yang tiba di tanah **meteorit**.',
+   g:tb([['Sabuk asteroid','2,1–3,3 SA'],['Sabuk Kuiper','30–50 SA'],['Awan Oort','±2.000–100.000 SA'],['Di atmosfer','meteor'],['Tiba di tanah','meteorit']])},
+  {j:'Komet dan ekornya',m:'Ekor komet itu seperti rambut di depan kipas angin. Matahari kipasnya.',
+   t:'Komet punya inti es dan debu, lalu membentuk **koma** saat mendekati Matahari. Ekor ion lurus, ekor debu melengkung, dan keduanya selalu **menjauhi Matahari**. Jadi setelah [[perihelion]], ekornya justru berada di depan arah geraknya.',
+   g:sv(`<path d="M0 0h320v170H0z" fill="#14302e"/><circle cx="50" cy="86" r="26" fill="#f0ad2c"/><path d="M190 80L306 40 194 92z" fill="#7fb7c9"/><path d="M190 88q70 0 110 56-60-36-112-46z" fill="#e3c39c"/><circle cx="188" cy="86" r="11" fill="#fff"/>${tx(50,134,'Matahari','middle','#fff')}${tx(250,32,'ekor ion','middle','#fff')}${tx(232,152,'ekor debu','middle','#fff')}${tx(170,62,'koma','middle','#fff')}`)},
+  {j:'Posisi planet di langit',m:'Oposisi bukan soal politik. Ini waktu terbaik memotret Mars.',
+   t:'**[[elongasi|Elongasi]]** adalah sudut planet–Bumi–Matahari. Planet luar paling terang dan terlihat sepanjang malam saat **[[oposisi]]** (180°). Planet dalam punya elongasi maksimum: **sin ε = jaraknya dalam SA**, Merkurius ±28° dan Venus ±47°. [[inklinasi|Inklinasi]] orbit Bulan 5,1° membuat gerhana tidak terjadi tiap bulan.',
+   g:sv(`<circle cx="160" cy="86" r="72" fill="none" stroke="#8fa9a3"/><circle cx="160" cy="86" r="36" fill="none" stroke="#8fa9a3"/><circle cx="160" cy="86" r="11" fill="#f0ad2c"/><circle cx="214" cy="86" r="7" fill="#14708c"/><path d="M214 86L178 55M214 86H171" stroke="#b23a2e" stroke-width="2"/><circle cx="178" cy="55" r="6" fill="#e3c39c" stroke="#14302e"/><circle cx="232" cy="86" r="6" fill="#b23a2e"/><circle cx="88" cy="86" r="6" fill="#b23a2e"/>${tx(242,80,'oposisi','start')}${tx(78,80,'konjungsi','end')}${tx(214,110,'Bumi')}${tx(160,30,'elongasi')}`)},
+  {j:'Tetangga yang lebih jauh',m:'Alamat lengkapmu: Bumi, Tata Surya, Bima Sakti. Kurir angkat tangan.',
+   t:'**Bima Sakti** adalah galaksi spiral berbatang, lebarnya ±100.000 tahun cahaya. Matahari berjarak ±26.000 tahun cahaya dari pusatnya. **Gugus terbuka** berisi bintang muda di piringan, **gugus bola** berisi bintang tua di halo. [[nebula|Nebula]] ada yang memancar, memantulkan cahaya, atau gelap.',
+   g:sv(`<path d="M0 0h320v170H0z" fill="#14302e"/><g fill="none" stroke="#b9d6de" stroke-width="7" stroke-linecap="round"><path d="M126 86q-40-46 34-62 92-10 116 46"/><path d="M194 86q40 46-34 62-92 10-116-46"/></g><path d="M126 86h68" stroke="#f0dcc4" stroke-width="14" stroke-linecap="round"/><circle cx="230" cy="36" r="5" fill="#f0ad2c"/>${tx(240,24,'Matahari','start','#fff')}${tx(160,70,'pusat','middle','#fff')}`)}
+ ],
+ sim:['konfigurasi','komet'],
+ kuis:[
+  {k:'pg',q:'Ekor komet selalu mengarah ...',o:['menjauhi Matahari','ke belakang arah gerak','ke Matahari','ke Bumi'],e:'Ekornya didorong angin Matahari dan tekanan radiasi.'},
+  {k:'pg',q:'Planet superior terbaik diamati saat ...',o:['oposisi','konjungsi','kuadratur barat','elongasi maksimum'],e:'Saat oposisi planet terdekat, terbit saat Matahari terbenam, dan sepenuhnya tersinari.'},
+  {k:'pilah',satu:true,q:'Jodohkan planet dengan ciri khasnya.',bin:['Terpanas','Terbesar','Densitas di bawah air','Berguling di orbit'],isi:[['Venus',0],['Jupiter',1],['Saturnus',2],['Uranus',3]],e:'Venus ±465 °C, Jupiter 318 kali massa Bumi, Saturnus 0,69 g/cm³, Uranus miring 97,8°.'},
+  {k:'bs',q:'Pluto bukan planet karena belum membersihkan lingkungan orbitnya.',a:true,e:'Benar. Dua syarat lainnya sebenarnya terpenuhi.'},
+  {k:'pg',q:'Elongasi maksimum planet yang mengorbit melingkar pada 0,5 SA adalah ...',o:['30°','45°','60°','90°'],e:'sin ε = 0,5, jadi ε = 30°.'}
+ ],
+ boss:{j:'Hitungan Mundur Peluncuran',t:'Empat pertanyaan pilot sebelum mesin menyala. Salah jawab, roket belok ke Saturnus lagi. Nilai minimalnya 60%.',
+  kalah:'Peluncurannya ditunda dulu.',
+  soal:[
+   {k:'urut',q:'Hitungan 4: Urutkan planet dari yang terdekat ke Matahari.',isi:['Merkurius','Venus','Bumi','Mars','Jupiter','Saturnus','Uranus','Neptunus'],e:'Empat planet batuan di dalam, empat planet raksasa di luar.'},
+   {k:'pilah',q:'Hitungan 3: Di mana letaknya?',bin:['Antara Mars dan Jupiter','30–50 SA','Paling luar'],isi:[['Sabuk asteroid',0],['Ceres',0],['Sabuk Kuiper',1],['Awan Oort',2]],e:'Ceres adalah planet kerdil di sabuk asteroid.'},
+   {k:'pg',q:'Hitungan 2: Galaksi menjauh 2.100 km/s dengan H₀ = 70 km/s/Mpc. Jaraknya ...',o:['30 Mpc','3 Mpc','14,7 Mpc','147 Mpc'],e:'2.100 ÷ 70 = 30 Mpc.'},
+   {k:'pg',q:'Hitungan 1: Teori asal Bulan yang paling diterima adalah ...',o:['tumbukan besar dengan Theia','Bulan terlepas dari Bumi yang berputar','Bulan ditangkap gravitasi Bumi','Bulan dan Bumi terbentuk bersamaan'],e:'Bulan miskin besi dan isotop oksigennya mirip Bumi, cocok dengan tumbukan besar.'}
+  ],
+  menang:'Nol! Roket meluncur lurus. Pilotnya lega, dan Saturnus juga.'},
+ fakta:['Umur alam semesta ±13,8 miliar tahun.','Hubble: v = H₀ × d.','Planet terestrial: Merkurius, Venus, Bumi, Mars.','Pluto planet kerdil karena orbitnya belum bersih.','Ekor komet selalu menjauhi Matahari.','Planet luar paling baik dilihat saat oposisi.','Elongasi maksimum: sin ε = jarak planet dalam SA.'],
+ lencana:{n:'Awak Roket',d:'Lolos hitungan mundur peluncuran',w:'#14302e',i:'M30 10q10 10 8 26H22q-2-16 8-26M22 30l-7 10h8M38 30l7 10h-8M30 42v7'}
+};

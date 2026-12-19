@@ -1,0 +1,66 @@
+Object.assign(ISTILAH,{
+ 'fosil indeks':'Fosil makhluk yang hidup singkat, tersebar luas, melimpah, dan mudah dikenali. Cocok sebagai penanda umur.',
+ 'anoksik':'Keadaan tanpa oksigen, sehingga sisa makhluk hidup tidak cepat membusuk.',
+ 'permineralisasi':'Pori-pori tulang atau kayu terisi mineral.',
+ 'fosil jejak':'Rekaman aktivitas makhluk hidup, bukan tubuhnya. Contohnya tapak, liang, dan koprolit.',
+ 'koprolit':'Kotoran yang menjadi fosil.',
+ 'waktu paruh':'Waktu yang dibutuhkan sampai separuh isotop induk meluruh menjadi isotop anak.',
+ 'protolit batuan':'Batuan asal sebelum berubah menjadi batuan metamorf.',
+ 'stromatolit':'Struktur berlapis buatan mikroba. Salah satu jejak kehidupan tertua, sekitar 3,5 miliar tahun.'
+});
+CHAPTER.G6={
+ judul:'Paleontologi dan Geologi Sejarah',
+ cerita:{j:'Jam yang berjalan mundur',
+  t:['Di lembah itu berdiri sebuah jam raksasa. Jarumnya macet, dan angkanya bukan 1 sampai 12, melainkan nama-nama zaman.',
+     'Di bawahnya berserakan fosil yang harus dikembalikan ke zaman masing-masing.',
+     'Tugasmu: susun lagi waktu Bumi sejak 4,6 miliar tahun lalu sampai jamnya berdetak.'],
+  m:'Zaman Kambrium itu masa kejayaan keluargaku. Album fotonya dari batu semua.'},
+ kartu:[
+  {j:'Syarat jadi fosil',m:'Nggak semua bisa jadi fosil. Seleksinya ketat, tapi nggak ada wawancara.',
+   t:'**Fosil** adalah sisa atau jejak kehidupan masa lampau yang terawetkan secara alami, lazimnya lebih tua dari ±10.000 tahun. Peluangnya besar kalau makhluk itu punya bagian keras dan cepat tertimbun. Lingkungan [[anoksik]] dan sedimen berbutir halus juga membantu.',
+   g:al(['Punya bagian keras','Cepat tertimbun','Tanpa oksigen, sedimen halus','Jadi fosil'])},
+  {j:'Banyak jalan menuju abadi',m:'Koprolit itu kotoran. Iya, dipajang di museum. Iya, ada yang memotretnya.',
+   t:'Serangga bisa utuh di dalam getah (amber). Pori tulang dan kayu bisa terisi mineral lewat [[permineralisasi]]. Daun sering menyisakan lapisan karbon, dan kerang meninggalkan cetakan. Jejak aktivitas seperti tapak dan [[koprolit]] disebut **[[fosil jejak]]**.',
+   g:tb([['Pengawetan utuh','serangga dalam amber'],['Permineralisasi','tulang, kayu'],['Karbonisasi','daun'],['Mold dan cast','kerang'],['Fosil jejak','tapak, liang, koprolit']])},
+  {j:'Fosil penunjuk umur',m:'Seperti tren lagu: yang cepat lewat justru paling gampang ditebak tahunnya.',
+   t:'**[[fosil indeks|Fosil indeks]]** hidup singkat, tersebar luas, melimpah, dan mudah dikenali. *Fusulina* menandai Karbon–Perm, *Nummulites* menandai Eosen. Trilobit hidup Kambrium–Perm, dan ammonit menjadi indeks Mesozoikum. **Fosil fasies** menunjukkan lingkungan, misalnya koral berarti laut dangkal yang hangat dan jernih.'.replace(/\*(Fusulina|Nummulites)\*/g,'<i>$1</i>'),
+   g:sv(`<g fill="none" stroke="#14302e" stroke-width="2"><ellipse cx="58" cy="66" rx="30" ry="42" fill="#c99a6b"/><path d="M46 30v72M70 30v72M30 52h56M28 66h60M30 80h56"/><path d="M160 66m-38 0a38 38 0 1176 0 34 34 0 11-64 8 24 24 0 1146-4 14 14 0 11-26 0" fill="#e3c39c"/><circle cx="262" cy="66" r="36" fill="#f0dcc4"/><path d="M262 66m-4 0a8 8 0 1112 4 16 16 0 11-24-14 24 24 0 1138 28"/></g>${tx(58,128,'trilobit')}${tx(160,128,'ammonit')}${tx(262,128,'Nummulites')}${tx(58,150,'Kambrium–Perm')}${tx(160,150,'Mesozoikum')}${tx(262,150,'Eosen')}`)},
+  {j:'Si kembar yang beda simetri',m:'Trik: lihat dari mana kamu harus membelahnya supaya kanan-kirinya sama.',
+   t:'**Brachiopoda** dan **bivalvia** sama-sama punya dua katup. Pada brachiopoda, katupnya tidak sama besar dan bidang simetrinya **membelah** katup. Pada bivalvia, kedua katup sama dan bidang simetrinya ada **di antara** katup.',
+   g:sv(`<path d="M80 34q52 10 44 58-18 26-44 26t-44-26q-8-48 44-58z" fill="#e3c39c" stroke="#14302e" stroke-width="2"/><path d="M80 16v116" stroke="#b23a2e" stroke-width="3" stroke-dasharray="6 4"/><path d="M238 34q-60 20-30 88 30-20 30-88zM242 34q60 20 30 88-30-20-30-88z" fill="#8fa9a3" stroke="#14302e" stroke-width="2"/><path d="M240 16v116" stroke="#b23a2e" stroke-width="3" stroke-dasharray="6 4"/>${tx(80,152,'brachiopoda')}${tx(240,152,'bivalvia')}`)},
+  {j:'Paleozoikum: ramai di laut dulu',m:'Hafalannya: Kami Orang Serius Dan Kadang Pusing.',
+   t:'Urutannya **Kambrium, Ordovisium, Silur, Devon, Karbon, Perm**. Dimulai dengan Ledakan Kambrium, lalu tumbuhan berpembuluh naik ke darat pada Silur. Devon adalah zaman ikan, dan Karbon penuh hutan batubara. Semuanya ditutup kepunahan terbesar di akhir Perm, ±252 juta tahun lalu.',
+   g:tb([['Kambrium, 539 juta','trilobit'],['Ordovisium, ±485','graptolit, ikan awal'],['Silur, ±444','tumbuhan darat'],['Devon, ±419','zaman ikan'],['Karbon, ±359','hutan batubara'],['Perm, ±299','Pangaea']])},
+  {j:'Mesozoikum dan Kenozoikum',m:'Dinosaurus lewat, mamalia naik panggung, lalu kamu muncul dan belajar ini.',
+   t:'**Mesozoikum** berisi Trias, Jura, dan Kapur, masa kejayaan reptil. Burung awal muncul pada Jura dan tumbuhan berbunga pada Kapur. Era ini berakhir ±66 juta tahun lalu bersama tumbukan Chicxulub. Sesudahnya **Kenozoikum**: Paleogen, Neogen, dan Kuarter, zaman mamalia.',
+   g:tb([['Trias, ±252 juta','dinosaurus awal'],['Jura, ±201','burung awal'],['Kapur, ±145','tumbuhan berbunga'],['Paleogen, 66','mamalia berkembang'],['Neogen, 23','padang rumput'],['Kuarter, 2,58','zaman es, manusia']])},
+  {j:'Sebelum semuanya: Prakambrium',m:'Bagian terpanjang, tapi fotonya paling sedikit.',
+   t:'**Prakambrium** mencakup Hadean, Arkean, dan Proterozoikum. [[stromatolit|Stromatolit]] sudah ada ±3,5 miliar tahun lalu. Oksigen melonjak ±2,4 miliar tahun lalu. Menjelang akhirnya muncul fauna Ediacara.',
+   g:sv(`<path d="M14 80h292" stroke="#14302e" stroke-width="10"/><path d="M14 80h256" stroke="#8a5430" stroke-width="10"/><g fill="#f0ad2c" stroke="#14302e"><circle cx="14" cy="80" r="7"/><circle cx="84" cy="80" r="7"/><circle cx="154" cy="80" r="7"/><circle cx="270" cy="80" r="7"/></g>${tx(8,58,'4,6 miliar','start')}${tx(96,108,'stromatolit')}${tx(96,124,'±3,5 miliar')}${tx(158,58,'oksigen ±2,4')}${tx(264,108,'Ediacara')}${tx(140,150,'cokelat = Prakambrium')}`)},
+  {j:'Umur relatif: mencari irisan',m:'Seperti mencari jadwal kosong tiga orang. Bedanya, ini pasti ketemu.',
+   t:'Umur relatif menentukan urutan, bukan angka. Kalau satu lapisan memuat beberapa fosil, umurnya adalah **irisan** rentang hidup semuanya. Contoh: P hidup Silur–Karbon, Q hidup Devon–Perm, R hidup Ordovisium–Devon. Irisannya **Devon**.',
+   g:sv(`${['O','S','D','K','P'].map((a,i)=>tx(70+i*52,24,a)).join('')}<rect x="148" y="32" width="52" height="106" fill="#f0ad2c" opacity=".5"/><g stroke-width="14"><path d="M98 54h152" stroke="#14708c"/><path d="M150 84h150" stroke="#24704f"/><path d="M46 114h152" stroke="#8a5430"/></g>${tx(20,58,'P')}${tx(20,88,'Q')}${tx(20,118,'R')}${tx(174,160,'irisan: Devon')}`)},
+  {j:'Umur absolut: jam atom',m:'Atom meluruh tanpa peduli hari libur. Makanya bisa dipercaya.',
+   t:'Setiap satu **[[waktu paruh]]**, isotop induk tinggal separuh: N = N₀ (½) pangkat t/T. Karbon-14 berwaktu paruh 5.730 tahun dan cocok untuk bahan organik sampai ±50.000 tahun. Untuk batuan sangat tua dipakai uranium dalam zirkon. Umur batuan metamorf umumnya menunjukkan waktu **metamorfisme**, bukan umur batuan asalnya.',
+   g:sv(`${sb('waktu paruh','sisa induk')}<path d="${Array.from({length:26},(_,i)=>`${i?'L':'M'}${40+i*10} ${(144-114*Math.pow(.5,i/6)).toFixed(1)}`).join('')}" stroke="#b23a2e" stroke-width="4" fill="none"/>${tx(106,78,'½','start')}${tx(166,106,'¼','start')}${tx(226,122,'⅛','start')}${tx(250,48,'C-14: 5.730 tahun')}${tx(250,68,'U-238: 4,47 miliar')}`)}
+ ],
+ sim:['luruh','irisan'],
+ kuis:[
+  {k:'pg',q:'Arang mengandung 12,5% C-14 dibanding organisme hidup. Umurnya sekitar ...',o:['17.190 tahun','11.460 tahun','22.920 tahun','5.730 tahun'],e:'12,5% = (½)³, jadi 3 × 5.730 = 17.190 tahun.'},
+  {k:'pg',q:'Ciri fosil indeks yang baik adalah ...',o:['rentang singkat, sebaran luas','rentang panjang, sebaran sempit','rentang panjang, sebaran luas','rentang singkat, sebaran sempit'],e:'Rentang singkat memberi ketelitian waktu, sebaran luas memungkinkan korelasi.'},
+  {k:'pilah',satu:true,q:'Jodohkan fosil dengan zamannya.',bin:['Karbon–Perm','Eosen','Mesozoikum','Ordovisium–Silur'],isi:[['Fusulina',0],['Nummulites',1],['Ammonit',2],['Graptolit',3]],e:'Keempatnya fosil indeks yang sering muncul di soal.'},
+  {k:'bs',q:'Kepunahan massal terbesar terjadi di akhir Kapur.',a:false,e:'Yang terbesar di akhir Perm, ±252 juta tahun lalu. Akhir Kapur terkenal karena asteroid Chicxulub.'},
+  {k:'pg',q:'Cangkang dua katup yang tidak sama besar, tetapi tiap katupnya simetris kiri-kanan, adalah ...',o:['brachiopoda','bivalvia','ammonit','crinoid'],e:'Bidang simetri brachiopoda membelah katup, pada bivalvia berada di antara katup.'}
+ ],
+ boss:{j:'Memutar Jam Raksasa',t:'Empat roda gigi harus terpasang benar supaya jamnya berdetak. Nilai minimalnya 60%.',
+  kalah:'Jamnya masih macet.',
+  soal:[
+   {k:'urut',q:'Roda 1: Susun periode Paleozoikum dari yang tertua.',isi:['Kambrium','Ordovisium','Silur','Devon','Karbon','Perm'],e:'Kami Orang Serius Dan Kadang Pusing.'},
+   {k:'pilah',q:'Roda 2: Masukkan peristiwa ke eranya.',bin:['Prakambrium','Paleozoikum','Mesozoikum','Kenozoikum'],isi:[['Stromatolit awal',0],['Zaman ikan',1],['Hutan batubara',1],['Burung awal',2],['Homo sapiens',3],['India menabrak Eurasia',3]],e:'Devon dan Karbon di Paleozoikum, Jura di Mesozoikum, Paleogen dan Kuarter di Kenozoikum.'},
+   {k:'pg',q:'Roda 3: Zirkon memiliki rasio anak : induk = 3 : 1. Waktu paruh U-235 adalah 0,704 miliar tahun. Umurnya ...',o:['±1,41 miliar tahun','±0,70 miliar tahun','±2,11 miliar tahun','±2,82 miliar tahun'],e:'Sisa induk 1/4 = (½)², jadi 2 × 0,704 = 1,41 miliar tahun.'},
+   {k:'pg',q:'Roda 4: Batugamping ini memuat Nummulites. Dari periode mana?',o:['Paleogen','Karbon','Trias','Kambrium'],e:'Nummulites melimpah pada Eosen, bagian dari Paleogen.'}
+  ],
+  menang:'Tik, tok! Jam Bumi berdetak lagi setelah macet entah berapa juta tahun.'},
+ fakta:['Fosil mudah terbentuk bila ada bagian keras, cepat tertimbun, dan tanpa oksigen.','Fosil indeks: rentang singkat, sebaran luas.','Paleozoikum: Kambrium, Ordovisium, Silur, Devon, Karbon, Perm.','Kepunahan terbesar: akhir Perm. Kepunahan Chicxulub: akhir Kapur.','Umur relatif dari beberapa fosil = irisan rentang hidupnya.','Setelah n waktu paruh, sisa induk = (½) pangkat n.'],
+ lencana:{n:'Penjaga Jam Bumi',d:'Menghidupkan jam geologi',w:'#14708c',i:'M30 14a16 16 0 100 32 16 16 0 000-32M30 20v10l7 5'}
+};

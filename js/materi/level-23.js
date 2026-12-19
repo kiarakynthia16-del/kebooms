@@ -1,0 +1,65 @@
+Object.assign(ISTILAH,{
+ 'batimetri':'Pengukuran dan pemetaan kedalaman laut.',
+ 'isobath':'Garis pada peta yang menghubungkan titik-titik dengan kedalaman laut sama.',
+ 'paparan benua':'Tepi benua yang terendam laut dangkal, sampai ±130–200 m.',
+ 'dataran abisal':'Dasar laut dalam yang sangat datar, kedalamannya 4.000–6.000 m.',
+ 'turbidit':'Endapan dari longsoran campuran air dan sedimen di bawah laut.',
+ 'guyot':'Gunung api bawah laut yang puncaknya datar karena dulu diratakan ombak.',
+ 'ooze':'Lumpur dasar laut yang lebih dari 30% isinya cangkang makhluk renik.',
+ 'ZEE':'Zona Ekonomi Eksklusif, sampai 200 mil laut dari garis pangkal.',
+ 'spit':'Lidah pasir yang menjulur dari pantai.',
+ 'atol':'Terumbu karang berbentuk cincin yang mengelilingi laguna.'
+});
+CHAPTER.O3={
+ judul:'Geologi dan Fisiografi Laut',
+ cerita:{j:'Peta dasar laut yang robek',
+  t:['Raja Laut berterima kasih atas sensusnya, lalu menyerahkan peta dasar laut. Sayangnya, separuhnya sobek digigit hiu yang sedang tumbuh gigi.',
+     'Tanpa peta itu, kapal selam bisa menabrak gunung yang tidak kelihatan.',
+     'Tugasmu: kenali bentuk dasar laut, lalu gambar ulang bagian yang hilang.'],
+  m:'Palung itu lubang paling dalam di Bumi. Aku lihat dari kursi saja, terima kasih.'},
+ kartu:[
+  {j:'Kalau lautnya dikuras',m:'Bayangkan bak mandi raksasa yang dasarnya bergunung-gunung.',
+   t:'**[[batimetri|Batimetri]]** adalah pemetaan kedalaman laut. Garis kedalaman sama disebut **[[isobath]]**. Rata-rata kedalaman samudra ±**3.700 m**. Titik terdalamnya Challenger Deep di Palung Mariana, ±10.900 m.',
+   g:sv(`<path d="M0 20h320v150H0z" fill="#14708c"/><path d="M0 20l50 6 30 60 60 12 60 2 20 70 24-66 76-40v106H0z" fill="#8a5430"/><path d="M0 72h320" stroke="#fff" stroke-dasharray="5 4"/>${tx(160,64,'rata-rata ±3.700 m','middle','#fff')}${tx(212,118,'±10.900 m','end','#fff')}`)},
+  {j:'Dari pantai ke laut dalam',m:'Turunnya bertahap: landai, curam, landai, datar. Seperti semangat Senin pagi.',
+   t:'**[[paparan benua|Paparan]]** landai sampai ±130–200 m, contohnya Sunda dan Sahul. **Lereng** lebih curam (±4°) dan punya ngarai. **Tinggian** berupa kipas endapan [[turbidit]]. Lalu ada **[[dataran abisal]]**, permukaan paling datar di Bumi.',
+   g:sv(`<path d="M0 30h320v140H0z" fill="#14708c"/><path d="M0 24l96 18 46 70 60 22h118v36H0z" fill="#8a5430"/>${tx(50,62,'paparan','middle','#fff')}${tx(136,76,'lereng','start','#fff')}${tx(180,114,'tinggian','start','#fff')}${tx(268,154,'abisal','middle','#fff')}`)},
+  {j:'Gunung dan palung',m:'Guyot itu gunung yang potong rambutnya rata. Tukang cukurnya ombak.',
+   t:'**Punggungan** adalah tempat kerak baru lahir, dalamnya ±2.500 m. **Palung** lebih dari 6.000 m dan terbentuk karena subduksi. **Seamount** adalah gunung api bawah laut. **[[guyot|Guyot]]** puncaknya datar karena diratakan ombak sebelum tenggelam.',
+   g:sv(`<path d="M0 10h320v160H0z" fill="#14708c"/><path d="M0 130h20l30-60 8 12 8-12 30 60h30l24-56 24 56h24l20-46h34l20 46h48v40H0z" fill="#8a5430"/>${tx(58,58,'punggungan','middle','#fff')}${tx(150,62,'seamount','middle','#fff')}${tx(235,72,'guyot','middle','#fff')}`)},
+  {j:'Alamat di dalam laut',m:'Ada yang di dasar, ada yang di kolom air. Pilih lantai, pilih kamar.',
+   t:'**Bentik** berarti di dasar, **pelagik** di kolom air. Zona dasarnya: litoral, neritik (0–200 m), **batial** (200–4.000 m), **abisal** (4.000–6.000 m), dan **hadal** (lebih dalam dari 6.000 m). Di kolom air, 0–200 m disebut **epipelagik**.',
+   g:sv(`${[['epipelagik','neritik','#7fb7c9',26],['mesopelagik','batial','#14708c',34],['batipelagik','batial','#14506e',38],['abisopelagik','abisal','#0e3347',34],['hadalpelagik','hadal','#0b1a20',34]].reduce((a,z,i)=>{a.h+=`<rect y="${a.y}" width="320" height="${z[3]}" fill="${z[2]}"/>${tx(12,a.y+z[3]/2+5,z[0],'start',i?'#fff':'')}${tx(308,a.y+z[3]/2+5,z[1],'end',i?'#fff':'')}`;a.y+=z[3];return a},{y:2,h:''}).h}`)},
+  {j:'Tepi yang tenang dan tepi yang ribut',m:'Atlantik kalem, Sumatra dramatis.',
+   t:'**Tepi pasif** seperti di Atlantik punya paparan lebar dan tinggian. **Tepi aktif** seperti Sumatra–Jawa punya paparan sempit, palung, dan gempa. Wilayah laut dihitung dari garis pangkal: teritorial **12 mil**, tambahan **24 mil**, dan [[ZEE]] **200 mil** laut.',
+   g:tb([['Tepi pasif','paparan lebar, ada rise'],['Tepi aktif','paparan sempit, palung'],['Laut teritorial','12 mil laut'],['Zona tambahan','24 mil laut'],['ZEE','200 mil laut']])},
+  {j:'Debu di dasar laut',m:'Dasar laut menabung cangkang selama jutaan tahun. Bunganya kecil.',
+   t:'Sedimen laut ada empat asal. **Terigen** dari daratan, **biogenik** dari cangkang makhluk laut, **hidrogen** mengendap dari air laut seperti nodul mangan, dan **kosmogen** dari angkasa. Lumpur dengan lebih dari 30% cangkang disebut **[[ooze]]**.',
+   g:tb([['Terigen','daratan'],['Biogenik','cangkang, ooze'],['Hidrogen','nodul mangan'],['Kosmogen','debu angkasa'],['Lempung merah','abisal miskin hayati']])},
+  {j:'Pantai yang dikikis dan ditambah',m:'Ombak mengambil di sini, menaruh di sana. Seperti adik meminjam barang.',
+   t:'Pantai **erosional** punya cliff, platform, dan stack. Pantai **deposisional** punya **[[spit]]**, tombolo, barrier, laguna, dan delta. Pantai **emergen** terangkat dan berteras, sedangkan **submergen** tenggelam, contohnya fjord dan ria. Pelindung alaminya adalah mangrove.',
+   g:sv(`<path d="M0 96h320v74H0z" fill="#7fb7c9"/><path d="M0 36h80v90H0z" fill="#8a5430"/><path d="M108 56h20l6 70h-32z" fill="#8a5430"/><path d="M190 170q0-50 40-66l90-8v74z" fill="#e3c39c"/><path d="M230 106q-40 0-60-20 40 8 66 4z" fill="#e3c39c" stroke="#8a5430"/>${tx(40,26,'cliff')}${tx(118,46,'stack')}${tx(184,72,'spit')}${tx(266,140,'deposisional')}`)},
+  {j:'Kisah tenggelamnya sebuah pulau',m:'Pulau pergi, karang tinggal. Sedih, tapi fotogenik.',
+   t:'Menurut **Darwin**, pulau vulkanik perlahan tenggelam sementara karang tumbuh ke atas. Urutannya **terumbu tepi, terumbu penghalang, [[atol]]**. Buktinya, pengeboran di Eniwetok menembus ±1.400 m batuan karang sebelum mencapai basal. Contoh di Indonesia: **Taka Bonerate**.',
+   g:sv(`${[[0,56,'tepi'],[108,86,'penghalang'],[216,130,'atol']].map(a=>`<path d="M${a[0]} 70h104v76H${a[0]}z" fill="#14708c"/><path d="M${a[0]+8} 146L${a[0]+52} ${a[1]-30}L${a[0]+96} 146z" fill="#8a5430"/>${tx(a[0]+52,164,a[2])}`).join('')}<g fill="#e2603f"><path d="M16 70h14l4 18-22 24zM88 70H74l-4 18 22 24z"/><path d="M118 70h12l4 34-16 34zM202 70h-12l-4 34 16 34z"/><path d="M222 70h14l8 76h-22zM314 70h-14l-8 76h22z"/></g>`)}
+ ],
+ sim:['atol','selam'],
+ kuis:[
+  {k:'pg',q:'Gunung bawah laut yang puncaknya datar disebut ...',o:['guyot','atol','bukit abisal','ngarai'],e:'Puncaknya diratakan ombak sebelum tenggelam.'},
+  {k:'pg',q:'Bagian dasar laut yang paling datar adalah ...',o:['dataran abisal','paparan benua','lereng benua','punggungan'],e:'Sedimen halus menutupi ketidakrataan basal di bawahnya.'},
+  {k:'pilah',satu:true,q:'Jodohkan sedimen dengan asalnya.',bin:['Daratan','Cangkang makhluk laut','Endapan dari air laut','Angkasa'],isi:[['Terigen',0],['Biogenik',1],['Hidrogen',2],['Kosmogen',3]],e:'Nodul mangan adalah contoh sedimen hidrogen.'},
+  {k:'bs',q:'Palung laut terbentuk di tempat lempeng saling menjauh.',a:false,e:'Palung terbentuk karena subduksi. Tempat lempeng menjauh adalah punggungan.'},
+  {k:'pg',q:'Zona Ekonomi Eksklusif membentang sampai ... dari garis pangkal.',o:['200 mil laut','12 mil laut','24 mil laut','350 mil laut'],e:'12 mil untuk laut teritorial, 24 mil zona tambahan, 200 mil ZEE.'}
+ ],
+ boss:{j:'Menambal Peta Raja Laut',t:'Empat sobekan harus disambung sebelum kapal selam melaju lagi. Nilai minimalnya 60%.',
+  kalah:'Petanya masih bolong.',
+  soal:[
+   {k:'urut',q:'Sobekan 1: Susun dasar laut dari pantai ke laut dalam.',isi:['Paparan','Lereng','Tinggian','Dataran abisal'],e:'Landai, curam, landai, lalu datar.'},
+   {k:'urut',q:'Sobekan 2: Susun perkembangan terumbu menurut Darwin.',isi:['Terumbu tepi','Terumbu penghalang','Atol'],e:'Mengikuti tenggelamnya pulau secara bertahap.'},
+   {k:'pilah',q:'Sobekan 3: Pantai erosional atau deposisional?',bin:['Erosional','Deposisional'],isi:[['Cliff',0],['Stack',0],['Platform',0],['Spit',1],['Tombolo',1],['Delta',1]],e:'Yang satu dikikis, yang lain ditumpuk.'},
+   {k:'pilah',q:'Sobekan 4: Tepi benua aktif atau pasif?',bin:['Tepi aktif','Tepi pasif'],isi:[['Ada palung',0],['Sering gempa',0],['Sumatra–Jawa',0],['Paparan lebar',1],['Atlantik',1]],e:'Tepi aktif berada di batas lempeng, tepi pasif tidak.'}
+  ],
+  menang:'Petanya utuh lagi! Hiu yang menggigitnya sudah minta maaf, sambil menunjukkan gigi barunya.'},
+ fakta:['Rata-rata kedalaman samudra ±3.700 m, terdalam ±10.900 m.','Urutan: paparan, lereng, tinggian, dataran abisal.','Palung karena subduksi, punggungan tempat kerak baru.','Guyot: gunung bawah laut berpuncak datar.','Darwin: terumbu tepi, penghalang, atol.','ZEE 200 mil laut, teritorial 12 mil laut.','Ooze: lebih dari 30% cangkang.'],
+ lencana:{n:'Kartografer Samudra',d:'Menambal peta dasar laut',w:'#8a5430',i:'M12 16l12-4 12 4 12-4v32l-12 4-12-4-12 4zM24 12v32M36 16v32'}
+};

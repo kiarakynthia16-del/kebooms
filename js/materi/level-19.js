@@ -1,0 +1,68 @@
+Object.assign(ISTILAH,{
+ 'paralaks':'Pergeseran semu bintang dekat karena Bumi berpindah mengelilingi Matahari.',
+ 'gerak diri':'Perpindahan bintang di langit dilihat dari Bumi, dalam detik busur per tahun.',
+ 'objektif':'Lensa atau cermin utama teleskop, tugasnya mengumpulkan cahaya.',
+ 'okuler':'Lensa di dekat mata, tugasnya memperbesar bayangan.',
+ 'panjang fokus':'Jarak dari objektif ke titik api, tempat cahaya bertemu.',
+ 'daya pisah':'Sudut terkecil yang masih bisa dibedakan. Makin kecil makin baik.',
+ 'aberasi kromatik':'Cacat lensa berupa pinggiran berwarna, karena tiap warna dibiaskan berbeda.',
+ 'seeing':'Kabur dan kelap-kelip bintang akibat udara yang bergolak.',
+ 'exit pupil':'Lebar berkas cahaya yang keluar dari okuler. Kalau lebih dari ±7 mm, sebagian cahaya terbuang.',
+ 'zodiak':'Rasi-rasi yang dilalui ekliptika.'
+});
+CHAPTER.A5={
+ judul:'Teropong dan Peta Bintang',
+ cerita:{j:'Teropong warisan kapten',
+  t:['Di kolong kursi pilot ada teropong tua milik kapten pertama. Lensanya berdebu, dan bagian-bagiannya tercecer.',
+     'Di dalam tabungnya terselip secarik kertas: "Planet yang kucari ada di dekat bintang itu. Pakailah teropong ini dengan benar."',
+     'Tugasmu: rakit teropongnya, baca peta bintangnya, lalu cari petunjuk selanjutnya.'],
+  m:'Bintang nggak berkelip karena genit. Itu ulah udara kita.'},
+ kartu:[
+  {j:'Penggaris di ujung tangan',m:'Alat ukur langit paling murah: kepalan tanganmu sendiri.',
+   t:'1° = 60 menit busur = 3.600 detik busur (″). Dengan tangan terentang, **kelingking ±1°**, **kepalan ±10°**, dan **jengkal ±20°**. Bulan dan Matahari sama-sama ±0,5°. Satu radian = 206.265″, angka yang sering muncul di rumus.',
+   g:tb([['Bulan, Matahari','±0,5°'],['Kelingking','±1°'],['Kepalan','±10°'],['Jengkal','±20°']])},
+  {j:'Mengukur jarak bintang',m:'Tutup mata kanan, lalu mata kiri. Jarimu bergeser, kan? Itu paralaks.',
+   t:'**[[paralaks|Paralaks]]** adalah pergeseran semu bintang dekat saat Bumi berpindah. Rumusnya **d (pc) = 1 ÷ p (″)**. Paralaks 0,02″ berarti 50 pc. Satu [[parsek]] = 3,26 tahun cahaya = 206.265 SA.',
+   g:sv(`<circle cx="160" cy="146" r="8" fill="#f0ad2c"/><ellipse cx="160" cy="146" rx="80" ry="14" fill="none" stroke="#8fa9a3"/><circle cx="80" cy="146" r="6" fill="#14708c"/><circle cx="240" cy="146" r="6" fill="#14708c"/><path d="M80 146L210 16M240 146L110 16" stroke="#14302e" stroke-dasharray="5 4"/><path d="M160 138V66" stroke="#8fa9a3"/><circle cx="160" cy="66" r="7" fill="#b23a2e"/>${tx(178,70,'bintang dekat','start')}${tx(166,100,'p','start')}${tx(62,130,'Januari')}${tx(262,130,'Juli')}`)},
+  {j:'Bintang juga jalan-jalan',m:'Yang menjauh memerah, yang mendekat membiru. Bukan soal perasaan.',
+   t:'**Redshift** berarti bintang **menjauh**, **blueshift** berarti **mendekat**. Garis 500 nm yang teramati di 505 nm punya z = 0,01, jadi kecepatannya **3.000 km/s**. [[gerak diri|Gerak diri]] terbesar dimiliki Bintang Barnard, ±10,3″ per tahun.',
+   g:sv(`<circle cx="70" cy="60" r="16" fill="#f0ad2c"/><circle cx="250" cy="60" r="16" fill="#f0ad2c"/>${pn(90,60,130,60,'#14708c')}${pn(230,60,190,60,'#b23a2e')}<path d="M20 110q6-14 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0" stroke="#14708c" stroke-width="3" fill="none"/><path d="M190 110q14-14 28 0t28 0 28 0 28 0" stroke="#b23a2e" stroke-width="3" fill="none"/>${tx(70,146,'mendekat: biru')}${tx(246,146,'menjauh: merah')}${tx(160,24,'Bumi di tengah')}`)},
+  {j:'Isi sebuah teropong',m:'Yang depan mengumpulkan, yang belakang memperbesar. Kerja tim.',
+   t:'**[[objektif|Objektif]]** mengumpulkan cahaya, **[[okuler]]** memperbesar. **Refraktor** memakai lensa: tajam, tetapi punya [[aberasi kromatik]]. **Reflektor** memakai cermin: bebas aberasi kromatik dan bisa besar, tetapi perlu kolimasi.',
+   g:sv(`<path d="M50 44h170v76H50z" fill="#d5e6ea" stroke="#14302e" stroke-width="2"/><path d="M220 66h54v32h-54z" fill="#b9c8c2" stroke="#14302e" stroke-width="2"/><ellipse cx="50" cy="82" rx="9" ry="40" fill="#7fb7c9" stroke="#14302e" stroke-width="2"/><ellipse cx="272" cy="82" rx="5" ry="15" fill="#7fb7c9" stroke="#14302e" stroke-width="2"/><path d="M6 54h44L270 92M6 110h44L270 72" stroke="#f0ad2c" stroke-width="3" fill="none"/>${tx(54,146,'objektif')}${tx(272,146,'okuler')}${tx(140,34,'refraktor')}`)},
+  {j:'Diameter itu segalanya',m:'Ukuran memang penting. Maaf, ini fakta optik.',
+   t:'**Diameter bukaan** (D) menentukan cahaya dan ketajaman. Daya kumpul cahaya sebanding **D²**: teleskop 200 mm mengumpulkan **16 kali** lebih banyak daripada 50 mm. [[daya pisah|Daya pisah]] ≈ **138″ ÷ D(mm)**, tetapi di Bumi dibatasi [[seeing]] ±1″.',
+   g:sv(`<circle cx="70" cy="84" r="16" fill="#7fb7c9" stroke="#14302e" stroke-width="2"/><circle cx="216" cy="84" r="64" fill="#7fb7c9" stroke="#14302e" stroke-width="2"/>${tx(70,122,'50 mm')}${tx(216,80,'200 mm')}${tx(216,98,'16 kali cahaya')}${tx(70,54,'1 kali')}`)},
+  {j:'Angka-angka di kotak teropong',m:'Iklan bilang "perbesaran 675 kali!" Cek dulu diameternya.',
+   t:'Perbesaran **M = fokus objektif ÷ fokus okuler**. Batas bergunanya ±**2 × D (mm)**, lebih dari itu cuma buram. **Focal ratio = fokus ÷ D**: f/5 cocok untuk objek redup dan luas, f/10 ke atas untuk planet.',
+   g:tb([['Perbesaran','f objektif ÷ f okuler'],['Focal ratio','f objektif ÷ D'],['Perbesaran maksimum','2 × D (mm)'],['Medan pandang','FoV okuler ÷ M'],['Exit pupil','D ÷ M']])},
+  {j:'Contoh lengkap',m:'Sekali hitung, dapat tujuh jawaban. Hemat.',
+   t:'Teleskop D = 100 mm, fokus 1.000 mm, okuler 10 mm. Hasilnya f/10, perbesaran **100×**, daya pisah 1,4″, dan [[exit pupil]] 1 mm. Dengan okuler 50°, medan pandangnya **0,5°**, pas untuk satu Bulan penuh.',
+   g:sv(`<circle cx="90" cy="84" r="70" fill="#14302e"/><circle cx="90" cy="84" r="68" fill="#f0dcc4"/><g fill="#d5c3a8"><circle cx="66" cy="66" r="14"/><circle cx="110" cy="100" r="18"/><circle cx="116" cy="56" r="8"/></g>${tx(180,52,'f/10','start')}${tx(180,74,'100×','start')}${tx(180,96,'1,4″','start')}${tx(180,118,'FoV 0,5°','start')}`)},
+  {j:'Rasi wajib kenal',m:'Nyasar di laut? Cari Gubuk Penceng. Nyasar di mal? Tanya satpam.',
+   t:'Ada **88** rasi resmi. **Orion** (Waluku) punya Betelgeuse dan Rigel. **Crux** (Gubuk Penceng) penunjuk arah selatan: perpanjang garis Gacrux–Acrux 4,5 kali. **Ursa Major** menunjuk Polaris, dan **Scorpius** punya Antares yang merah.',
+   g:sv(`<path d="M0 0h320v170H0z" fill="#14302e"/><g fill="#fff"><circle cx="60" cy="28" r="4"/><circle cx="66" cy="84" r="5"/><circle cx="40" cy="52" r="4"/><circle cx="88" cy="60" r="4"/></g><path d="M60 28l6 56M40 52l48 8" stroke="#8fa9a3"/><path d="M66 84l8 74" stroke="#f0ad2c" stroke-width="2" stroke-dasharray="5 4"/><g fill="#fff"><circle cx="206" cy="30" r="6" fill="#d9763f"/><circle cx="262" cy="38" r="4"/><circle cx="224" cy="80" r="3"/><circle cx="234" cy="84" r="3"/><circle cx="244" cy="88" r="3"/><circle cx="208" cy="132" r="4"/><circle cx="262" cy="136" r="6" fill="#a9cdf0"/></g>${tx(84,154,'selatan','start','#fff')}${tx(60,16,'Crux','middle','#fff')}${tx(240,16,'Orion','middle','#fff')}`)},
+  {j:'Langit yang berputar',m:'Bintang datang 4 menit lebih awal tiap hari. Teladan soal disiplin.',
+   t:'Karena Bumi berotasi, langit tampak bergerak dari **timur ke barat**, 15° per jam. Bintang terbit ±**4 menit lebih awal** tiap hari, atau ±2 jam per bulan. Di peta bintang, timur dan barat tampak **terbalik** karena kita melihat ke atas.',
+   g:sv(`<path d="M10 140h300" stroke="#24704f" stroke-width="6"/><g fill="none" stroke="#14708c" stroke-width="2"><path d="M50 136a110 110 0 01220 0M90 136a70 70 0 01140 0"/></g>${pn(120,50,170,27,'#b23a2e')}${tx(36,160,'timur')}${tx(284,160,'barat')}${tx(160,104,'15° per jam')}`)}
+ ],
+ sim:['teleskop','paralaks'],
+ kuis:[
+  {k:'pg',q:'Paralaks bintang 0,02″. Jaraknya ...',o:['50 pc','20 pc','5 pc','163 pc'],e:'1 ÷ 0,02 = 50 pc, atau 163 tahun cahaya.'},
+  {k:'pg',q:'Teleskop f/8 berdiameter 150 mm dengan okuler 12 mm. Perbesarannya ...',o:['100×','150×','80×','12,5×'],e:'Fokusnya 8 × 150 = 1.200 mm, lalu 1.200 ÷ 12 = 100.'},
+  {k:'pilah',satu:true,q:'Jodohkan rasi dengan bintangnya.',bin:['Orion','Scorpius','Crux','Canis Major'],isi:[['Betelgeuse',0],['Antares',1],['Acrux',2],['Sirius',3]],e:'Sirius adalah bintang malam paling terang.'},
+  {k:'bs',q:'Cahaya bintang yang bergeser ke merah berarti bintangnya mendekat.',a:false,e:'Merah berarti menjauh. Yang mendekat bergeser ke biru.'},
+  {k:'pg',q:'Sebuah bintang terbit pukul 21.00 hari ini. Sebulan lagi ia terbit sekitar pukul ...',o:['19.00','23.00','21.00','20.00'],e:'4 menit × 30 = 2 jam lebih awal.'}
+ ],
+ boss:{j:'Mengikuti Petunjuk Kapten',t:'Empat langkah terakhir untuk menemukan bintang yang dicari kapten. Nilai minimalnya 60%.',
+  kalah:'Yang terlihat baru debu lensa.',
+  soal:[
+   {k:'urut',q:'Langkah 1: Susun tangga pengukuran jarak, dari yang terdekat.',isi:['Radar','Paralaks','Cepheid','Supernova Ia','Hukum Hubble'],e:'Tiap anak tangga dipakai untuk mengalibrasi anak tangga berikutnya.'},
+   {k:'pilah',q:'Langkah 2: Refraktor atau reflektor?',bin:['Refraktor','Reflektor'],isi:[['Memakai lensa',0],['Aberasi kromatik',0],['Memakai cermin',1],['Perlu kolimasi',1],['Newton dan Cassegrain',1]],e:'Lensa membiaskan, cermin memantulkan.'},
+   {k:'pg',q:'Langkah 3: Teleskop 200 mm dibanding 50 mm mengumpulkan cahaya ... kali.',o:['16','4','8','40'],e:'(200 ÷ 50)² = 16.'},
+   {k:'pg',q:'Langkah 4: Ingin mengamati Matahari dengan teropong ini. Cara yang aman?',o:['Proyeksikan bayangannya ke kertas','Lihat sebentar saja lewat okuler','Pakai kacamata hitam lalu lihat','Lihat lewat finder'],e:'Gunakan proyeksi atau filter Matahari di depan objektif. Melihat langsung bisa merusak retina selamanya.'}
+  ],
+  menang:'Ketemu! Di dekat bintang itu ada titik kecil yang membuat cahayanya meredup. Apa, ya?'},
+ fakta:['Jarak (pc) = 1 ÷ paralaks (″).','1 parsek = 3,26 tahun cahaya.','Perbesaran = fokus objektif ÷ fokus okuler.','Daya kumpul cahaya sebanding D².','Perbesaran berguna maksimum ±2 × D (mm).','Redshift menjauh, blueshift mendekat.','Bintang terbit ±4 menit lebih awal tiap hari.'],
+ lencana:{n:'Pewaris Teropong',d:'Menemukan bintang sang kapten',w:'#24704f',i:'M12 34l26-14 5 9-26 14zM38 20l6-3 5 9-6 3M26 40l-5 10M30 38l5 12'}
+};

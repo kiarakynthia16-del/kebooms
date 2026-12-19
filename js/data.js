@@ -142,3 +142,7 @@ const CHAPTER={};
 const sv=(b,h=170)=>`<svg viewBox="0 0 320 ${h}" role="img" aria-hidden="true">${b}</svg>`;
 const tx=(x,y,s,a='middle',f='')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${f?`style="fill:${f}"`:''}>${s}</text>`;
 const pn=(x1,y1,x2,y2,c='#14302e')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3" marker-end="url(#pn)"/>`;
+/* gambar siap pakai: tb = tabel 2 kolom, al = alur ke bawah, sb = sumbu grafik */
+const tb=r=>{const h=158/r.length;return sv(r.map((a,i)=>`<rect x="8" y="${6+i*h}" width="304" height="${h-3}" rx="5" fill="${i%2?'#d5e6ea':'#fff'}"/>${tx(18,10+i*h+h/2,a[0],'start')}${tx(302,10+i*h+h/2,a[1],'end')}`).join(''))};
+const al=a=>{const h=170/a.length;return sv(a.map((s,i)=>`<rect x="30" y="${i*h+4}" width="260" height="${h-13}" rx="8" fill="${['#8a5430','#14708c','#24704f'][i%3]}"/>${tx(160,i*h+h/2+2,s,'middle','#fff')}${i?`<path d="M153 ${i*h-7}h14l-7 9z" fill="#14302e"/>`:''}`).join(''))};
+const sb=(a,b)=>`<path d="M40 24v120h270" stroke="#14302e" stroke-width="2" fill="none"/>${tx(176,162,a)}${tx(12,17,b,'start')}`;

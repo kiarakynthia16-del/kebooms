@@ -1,0 +1,66 @@
+Object.assign(ISTILAH,{
+ 'titik embun':'Suhu saat udara menjadi jenuh bila didinginkan. Makin tinggi titik embun, makin banyak uap airnya.',
+ 'kelembapan relatif':'Seberapa penuh udara oleh uap air, dibanding daya tampungnya pada suhu itu. Disingkat RH.',
+ 'adiabatik':'Perubahan suhu karena udara mengembang atau termampatkan, tanpa menukar kalor dengan sekitarnya.',
+ 'parsel':'Segumpal udara yang dibayangkan bergerak sebagai satu kesatuan.',
+ 'inversi':'Keadaan saat suhu justru naik terhadap ketinggian. Udaranya sangat stabil dan polutan terperangkap.',
+ 'troposfer':'Lapisan atmosfer terbawah, tempat cuaca terjadi. Tebalnya rata-rata ±12 km.',
+ 'hamburan Rayleigh':'Hamburan oleh partikel yang jauh lebih kecil daripada panjang gelombang cahaya. Biru dihamburkan paling kuat.',
+ 'ozon':'Gas O₃. Di stratosfer ia melindungi kita dari UV, di troposfer ia menjadi polutan.'
+});
+CHAPTER.M1={
+ judul:'Struktur Atmosfer',
+ cerita:{j:'Balon udara tanpa buku petunjuk',
+  t:['Pagi setelah malam jaga itu, sebuah balon udara mendarat di halaman Pos Geologi. Di keranjangnya ada catatan: "Pinjam saja, asal dikembalikan."',
+     'Makin tinggi balon naik, makin aneh alat ukurnya. Suhu turun, lalu naik lagi, lalu turun lagi.',
+     'Tugasmu: pahami lapisan-lapisan udara supaya balon ini bisa mendarat dengan selamat.'],
+  m:'Aku punya banyak kaki, tapi nggak satu pun yang suka ketinggian.'},
+ kartu:[
+  {j:'Gedung lima lantai',m:'Lantai satu paling ramai. Semua cuaca nongkrong di situ.',
+   t:'Lapisan atmosfer dibagi menurut **arah perubahan suhu**. Di [[troposfer]] suhu turun, di **stratosfer** naik karena ozon menyerap UV. Di **mesosfer** turun lagi sampai ±−90 °C, lalu di **termosfer** naik. Paling luar ada **eksosfer**, tempat gas lepas ke angkasa.',
+   g:sv(`${[['#7fb7c9',132,38,'troposfer'],['#b9d6de',98,34,'stratosfer'],['#8fa9a3',64,34,'mesosfer'],['#4c6562',0,64,'termosfer']].map((a,i)=>`<rect y="${a[1]}" width="320" height="${a[2]}" fill="${a[0]}"/>${tx(12,a[1]+(i===3?38:22),a[3],'start',i===3?'#fff':'')}`).join('')}<path d="M232 170l-52-38 62-34-92-34 130-64" stroke="#b23a2e" stroke-width="4" fill="none"/>${tx(312,156,'±12 km','end')}${tx(312,120,'50 km','end')}${tx(312,86,'85 km','end')}${tx(220,20,'suhu','end','#fff')}`)},
+  {j:'Tekanan itu berat udara',m:'Ada kolom udara di atas kepalamu sekarang. Pantas leher pegal.',
+   t:'Tekanan adalah berat kolom udara per satuan luas. Di permukaan laut nilainya sekitar **1.013 hPa**. Naik ±8 m, tekanan turun ±1 hPa, dan pada ±5,5 km tinggal separuhnya. Di udara hangat tekanan turun lebih lambat terhadap ketinggian.',
+   g:sv(`<path d="M30 10h60v140H30z" fill="#b9d6de"/>${Array.from({length:60},(_,i)=>`<circle cx="${36+i*29%50}" cy="${146-Math.pow(i/60,1.9)*130}" r="2.500" fill="#14708c"/>`).join('')}<path d="M104 150h200M104 98h200" stroke="#14302e" stroke-dasharray="5 4"/>${tx(304,142,'0 km: 1.013 hPa','end')}${tx(304,90,'±5,5 km: separuhnya','end')}${tx(304,30,'makin tinggi, makin renggang','end')}`)},
+  {j:'Seberapa penuh udaranya?',m:'RH 100% bukan berarti kamu di dalam air. Cuma jemuranmu yang putus asa.',
+   t:'**[[kelembapan relatif|Kelembapan relatif]]** = uap yang ada ÷ uap maksimum × 100%. Udara panas bisa menampung lebih banyak uap. **[[titik embun|Titik embun]]** menunjukkan jumlah uap sebenarnya. Contoh: 30 °C dengan titik embun 20 °C berarti RH 23,4 ÷ 42,4 = **55%**.',
+   g:sv(`<g fill="#fff" stroke="#14302e" stroke-width="2"><path d="M40 100h60v50H40z"/><path d="M130 62h60v88h-60z"/><path d="M220 12h60v138h-60z"/></g><g fill="#14708c"><path d="M42 102h56v46H42zM132 104h56v44h-56zM222 104h56v44h-56z"/></g>${tx(70,166,'12 °C')}${tx(160,166,'21 °C')}${tx(250,166,'31 °C')}${tx(70,90,'penuh')}${tx(96,24,'uap sama banyak,')}${tx(96,40,'wadah makin besar')}`)},
+  {j:'Air yang suka ganti kostum',m:'Keluar dari kolam renang lalu menggigil? Itu air yang mencuri panasmu.',
+   t:'Melebur, menguap, dan menyublim **menyerap** panas, jadi sekitarnya mendingin. Membeku, mengembun, dan mengkristal **melepas** [[panas laten]], jadi sekitarnya menghangat. Oh ya, udara lembap justru **lebih ringan** daripada udara kering pada suhu dan tekanan yang sama.',
+   g:sv(`<g fill="#d5e6ea" stroke="#14302e" stroke-width="2"><rect x="10" y="62" width="70" height="40" rx="8"/><rect x="125" y="62" width="70" height="40" rx="8" fill="#7fb7c9"/><rect x="240" y="62" width="70" height="40" rx="8" fill="#fff"/></g>${tx(45,87,'es')}${tx(160,87,'air')}${tx(275,87,'uap')}${pn(84,70,120,70,'#b23a2e')}${pn(199,70,235,70,'#b23a2e')}${pn(120,94,84,94,'#14708c')}${pn(235,94,199,94,'#14708c')}${tx(160,36,'merah: menyerap panas')}${tx(160,136,'biru: melepas panas')}`)},
+  {j:'Panas jalan-jalan',m:'Aspal siang hari itu albedonya rendah. Emosinya tinggi.',
+   t:'Panas berpindah lewat radiasi, [[konduksi]], dan [[konveksi]]. Kalau udaranya pindah mendatar, namanya **adveksi**. [[albedo|Albedo]] menentukan berapa banyak sinar yang dipantulkan. Salju segar memantulkan 80–95%, aspal hanya 5–10%, dan rata-rata Bumi sekitar 30%.',
+   g:tb([['Salju segar','0,80–0,95'],['Awan tebal','0,60–0,90'],['Pasir gurun','0,30–0,45'],['Hutan','0,08–0,18'],['Aspal','0,05–0,10']])},
+  {j:'Naik berarti mendingin',m:'Udara naik gunung nggak bawa jaket. Wajar kedinginan.',
+   t:'[[parsel|Parsel]] udara yang naik akan mengembang, lalu mendingin tanpa menukar kalor. Ini disebut proses **[[adiabatik]]**. Udara belum jenuh mendingin **±10 °C per km**. Setelah jenuh, kondensasi melepas panas sehingga lajunya hanya **±5–6 °C per km**.',
+   g:sv(`<path d="M0 64h320" stroke="#14708c" stroke-width="2" stroke-dasharray="6 4"/><circle cx="90" cy="140" r="12" fill="#f0ad2c"/><circle cx="90" cy="64" r="17" fill="#e3c39c"/><circle cx="90" cy="24" r="21" fill="#fff" stroke="#14302e"/>${pn(90,122,90,88)}${tx(124,144,'0 km: 30 °C','start')}${tx(124,108,'turun 10 °C per km','start')}${tx(124,84,'1 km: 20 °C, jenuh','start')}${tx(124,48,'turun 6 °C per km','start')}${tx(124,24,'3 km: 8 °C','start')}`)},
+  {j:'Udara labil dan udara anteng',m:'Udara labil itu gampang naik. Sama seperti nada bicara orang lapar.',
+   t:'Bandingkan laju turunnya suhu lingkungan (ELR) dengan laju parsel. ELR di atas 10 °C/km berarti **labil mutlak**, sedangkan di bawah laju jenuh berarti **stabil mutlak**. Di antara keduanya **labil bersyarat**, yaitu labil hanya bila jenuh. Saat [[inversi]], polutan terperangkap di bawah.',
+   g:tb([['ELR > 10','labil mutlak'],['Di antara keduanya','labil bersyarat'],['ELR < ±6','stabil mutlak'],['Suhu naik ke atas','inversi, polusi terjebak']])},
+  {j:'Pertunjukan cahaya',m:'Langit biru itu gratis, dan tiap hari tayang ulang.',
+   t:'Langit biru karena **[[hamburan Rayleigh]]**: cahaya biru dihamburkan jauh lebih kuat. Butiran seukuran aerosol membuat langit keputihan (hamburan Mie). **Pelangi** lahir dari pembiasan dan pantulan di tetes hujan, sedangkan **halo 22°** dari kristal es awan cirrostratus.',
+   g:sv(`<g fill="none" stroke-width="7">${['#b23a2e','#f0ad2c','#24704f','#14708c'].map((c,i)=>`<path d="M${14+i*7} 120a${66-i*7} ${66-i*7} 0 01${132-i*14} 0" stroke="${c}"/>`).join('')}</g><circle cx="236" cy="74" r="50" fill="none" stroke="#8fa9a3" stroke-width="4"/><circle cx="236" cy="74" r="13" fill="#f0ad2c"/>${tx(80,144,'pelangi: tetes air')}${tx(236,144,'halo: kristal es')}`)},
+  {j:'Perisai di atas kepala',m:'Ozon itu seperti satpam. Di gerbang berguna, di ruang tamu bikin sesak.',
+   t:'**[[ozon|Ozon]]** paling pekat di ketinggian ±20–25 km. Ia menyerap semua UV-C dan sebagian besar UV-B. Di [[troposfer]], ozon justru polutan. Jauh di luar sana ada **sabuk Van Allen**, dua sabuk partikel bermuatan yang terperangkap medan magnet Bumi.',
+   g:sv(`<path d="M0 170q160-60 320 0z" fill="#24704f"/><path d="M0 96q160-60 320 0v16q-160-60-320 0z" fill="#14708c"/>${pn(70,10,86,66,'#b23a2e')}${pn(160,6,160,54,'#b23a2e')}${pn(250,10,234,66,'#b23a2e')}${tx(206,24,'UV')}${tx(160,104,'lapisan ozon ±20–25 km')}${tx(160,160,'aman di bawah sini','middle','#fff')}`)}
+ ],
+ sim:['parsel','embun'],
+ kuis:[
+  {k:'pg',q:'Suhu stratosfer naik terhadap ketinggian karena ...',o:['ozon menyerap UV','lebih dekat ke Matahari','panas laten kondensasi','gesekan meteor'],e:'Penyerapan UV terkuat di bagian atas, jadi suhu tertinggi ada di stratopause.'},
+  {k:'pg',q:'Suhu 25 °C (uap jenuh 31,7 hPa) dengan tekanan uap 19,0 hPa. RH-nya ±...',o:['60%','40%','50%','75%'],e:'19,0 ÷ 31,7 = 0,60.'},
+  {k:'pilah',satu:true,q:'Jodohkan peristiwa dengan lapisannya.',bin:['Troposfer','Stratosfer','Mesosfer','Termosfer'],isi:[['Hujan dan badai',0],['Lapisan ozon',1],['Meteor terbakar',2],['Aurora dan ISS',3]],e:'Cuaca di troposfer, ozon di stratosfer, meteor di mesosfer, aurora di termosfer.'},
+  {k:'bs',q:'Udara lembap lebih berat daripada udara kering pada suhu dan tekanan yang sama.',a:false,e:'Justru lebih ringan, karena massa molekul uap air (18) lebih kecil daripada udara kering (±29).'},
+  {k:'pg',q:'Halo 22° di sekitar Bulan menandakan adanya awan ...',o:['cirrostratus','stratus','cumulus','nimbostratus'],e:'Halo memerlukan kristal es heksagonal, yang ada di cirrostratus.'}
+ ],
+ boss:{j:'Mendaratkan Balon Udara',t:'Empat alat di keranjang harus kamu baca dengan benar supaya kita turun dengan mulus. Nilai minimalnya 60%.',
+  kalah:'Balonnya masih terombang-ambing.',
+  soal:[
+   {k:'urut',q:'Alat 1: Urutkan lapisan atmosfer dari yang paling bawah.',isi:['Troposfer','Stratosfer','Mesosfer','Termosfer','Eksosfer'],e:'Dari bawah: troposfer, stratosfer, mesosfer, termosfer, eksosfer.'},
+   {k:'pg',q:'Alat 2: Parsel 30 °C naik. Awan mulai terbentuk di 1 km, lalu parsel naik sampai 3 km. Laju jenuhnya 6 °C/km. Suhunya di 3 km ...',o:['8 °C','0 °C','12 °C','20 °C'],e:'Di 1 km: 30 − 10 = 20 °C. Di 3 km: 20 − 12 = 8 °C.'},
+   {k:'pg',q:'Alat 3: Suhu lingkungan turun 12 °C per km. Atmosfer ini ...',o:['labil mutlak','stabil mutlak','labil bersyarat','netral'],e:'12 lebih besar dari 10 °C/km, jadi parsel yang naik selalu lebih hangat dari sekitarnya.'},
+   {k:'pilah',q:'Alat 4: Proses ini menyerap atau melepas panas?',bin:['Menyerap panas','Melepas panas'],isi:[['Melebur',0],['Menguap',0],['Menyublim',0],['Membeku',1],['Mengembun',1],['Mengkristal',1]],e:'Menuju wujud yang lebih bebas butuh panas, sebaliknya melepas panas.'}
+  ],
+  menang:'Mendarat mulus di padang rumput! Cuma satu sapi yang kaget.'},
+ fakta:['Urutan lapisan: troposfer, stratosfer, mesosfer, termosfer, eksosfer.','Tekanan turun menjadi separuh pada ±5,5 km.','RH = uap yang ada ÷ uap maksimum × 100%.','Laju adiabatik kering ±10 °C/km, jenuh ±5–6 °C/km.','ELR di atas 10 °C/km: labil mutlak.','Langit biru karena hamburan Rayleigh.','Ozon stratosfer melindungi, ozon troposfer mencemari.'],
+ lencana:{n:'Pilot Balon',d:'Mendaratkan balon udara dengan selamat',w:'#14708c',i:'M30 12a13 13 0 0113 13c0 8-8 11-9 17h-8c-1-6-9-9-9-17a13 13 0 0113-13M26 48h8'}
+};

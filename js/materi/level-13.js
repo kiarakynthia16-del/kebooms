@@ -1,0 +1,66 @@
+Object.assign(ISTILAH,{
+ 'iklim':'Rata-rata cuaca di wilayah luas dalam waktu lama, bakunya 30 tahun.',
+ 'deklinasi Matahari':'Lintang tempat Matahari tepat di atas kepala. Berubah antara 23,5° LU dan 23,5° LS.',
+ 'ekuinoks':'Saat Matahari tepat di atas ekuator, sekitar 21 Maret dan 23 September.',
+ 'dasarian':'Satuan waktu 10 hari, dipakai BMKG untuk menentukan awal musim.',
+ 'peta sinoptik':'Peta cuaca dari banyak stasiun yang diamati pada waktu yang sama.',
+ 'gas rumah kaca':'Gas yang menyerap dan memancarkan kembali inframerah, misalnya uap air, CO₂, dan metana.',
+ 'pulau bahang':'Keadaan kota yang lebih hangat daripada sekitarnya, terutama pada malam hari.',
+ 'evapotranspirasi':'Gabungan penguapan dari tanah dan air dengan penguapan lewat tumbuhan.'
+});
+CHAPTER.M4={
+ judul:'Iklim Global',
+ cerita:{j:'Agen perjalanan salah musim',
+  t:['Di kaki bukit Pabrik Awan ada agen perjalanan yang sedang panik. Pelanggannya dikirim bermain ski ke Australia, di bulan Desember.',
+     '"Desember kan musim dingin!" katanya. Brosurnya juga menulis bahwa gurun itu cocok untuk berpayung.',
+     'Tugasmu: perbaiki semua brosur sebelum ada pelanggan lain yang salah kostum.'],
+  m:'Aku pernah pakai jaket tebal ke Surabaya. Nggak usah dibahas.'},
+ kartu:[
+  {j:'Cuaca itu mood, iklim itu sifat',m:'Hari ini hujan belum tentu pemarah. Lihat 30 tahun dulu.',
+   t:'**Cuaca** adalah keadaan udara sesaat di tempat sempit. **[[iklim|Iklim]]** adalah rata-ratanya di wilayah luas, bakunya **30 tahun**. Iklim dikendalikan lintang, ketinggian, letak darat–laut, arus laut, pegunungan, dan sistem tekanan.',
+   g:sv(`${sb('tahun','suhu')}<path d="M44 92l14-30 14 46 16-58 14 40 16-26 14 50 16-64 14 44 16-30 14 48 16-60 14 40 16-28 14 36" stroke="#8fa9a3" stroke-width="2" fill="none"/><path d="M44 84h266" stroke="#b23a2e" stroke-width="4"/>${tx(176,140,'abu: cuaca, merah: iklim')}`)},
+  {j:'Köppen: A sampai E',m:'Indonesia dapat huruf A. Bukan nilai, tapi boleh bangga.',
+   t:'**A** tropis: bulan terdingin minimal 18 °C. **B** kering: penguapan melebihi hujan. **C** sedang hangat, **D** kontinental dengan musim dingin yang keras, dan **E** kutub yang bulan terpanasnya pun di bawah 10 °C. Af berarti tropis yang basah sepanjang tahun.',
+   g:tb([['A tropis','terdingin ≥ 18 °C'],['B kering','BW gurun, BS stepa'],['C sedang hangat','terdingin 0–18 °C'],['D kontinental','terdingin < 0 °C'],['E kutub','terpanas < 10 °C']])},
+  {j:'Menghitung bulan basah',m:'Matematika petani: hitung bulan kering, bagi bulan basah.',
+   t:'**Schmidt–Ferguson** memakai Q = bulan kering (di bawah 60 mm) ÷ bulan basah (di atas 100 mm) × 100%. Makin kecil Q, makin basah iklimnya. Contoh: 3 bulan kering dan 8 bulan basah memberi Q = 37,5%, yaitu **tipe C**. **Oldeman** dipakai untuk padi, dengan batas bulan basah 200 mm.',
+   g:tb([['A','0–14,3%'],['B','14,3–33,3%'],['C','33,3–60%'],['D','60–100%'],['E sampai H','di atas 100%']])},
+  {j:'Naik gunung, ganti tanaman',m:'Junghuhn jalan-jalan ke gunung sambil mencatat kebun. Produktif sekali.',
+   t:'**Junghuhn** membagi iklim menurut ketinggian dan vegetasi. Zona **panas** 0–700 m, **sedang** 700–1.500 m, **sejuk** 1.500–2.500 m, dan **dingin** di atas 2.500 m.',
+   g:sv(`${[['#8a5430',124,'panas 0–700 m',320],['#24704f',88,'sedang 700–1.500 m',250],['#14708c',52,'sejuk 1.500–2.500 m',186],['#4c6562',16,'dingin',110]].map(a=>`<path d="M${160-a[3]/2} ${a[1]+34}h${a[3]}l-34-34H${160-a[3]/2+34}z" fill="${a[0]}"/>${tx(160,a[1]+22,a[2],'middle','#fff')}`).join('')}`)},
+  {j:'Musim bukan soal jarak',m:'Bumi paling dekat Matahari di bulan Januari. Eropa tetap pakai syal.',
+   t:'Musim terjadi karena **sumbu Bumi miring 23,5°**. Sekitar 21 Juni Matahari di atas 23,5° LU, jadi utara musim panas, dan sekitar 22 Desember giliran selatan. Pada [[ekuinoks]], Matahari di atas ekuator. Bumi justru terdekat ke Matahari sekitar 3 Januari.',
+   g:sv(`<circle cx="160" cy="84" r="20" fill="#f0ad2c"/><ellipse cx="160" cy="84" rx="126" ry="52" fill="none" stroke="#8fa9a3" stroke-dasharray="5 4"/>${[[34,84],[286,84]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="17" fill="#14708c"/><path d="M${a[0]-11} ${a[1]+26}l22-52" stroke="#14302e" stroke-width="3"/>`).join('')}${tx(60,160,'Juni: utara panas')}${tx(240,160,'Desember: selatan panas')}${tx(160,22,'sumbu selalu miring ke arah sama')}`)},
+  {j:'Membaca peta cuaca',m:'Isobar rapat? Pegang topimu.',
+   t:'**[[peta sinoptik|Peta sinoptik]]** memuat [[isobar]]. Makin rapat isobarnya, makin kencang anginnya. Tekanan ditulis tiga angka: "138" dibaca 1013,8 hPa dan "987" dibaca 998,7 hPa. Bulu angin menunjuk **asal** angin: garis pendek 5 knot, panjang 10 knot, segitiga 50 knot.',
+   g:sv(`<g fill="none" stroke="#14302e" stroke-width="2"><ellipse cx="86" cy="78" rx="16" ry="12"/><ellipse cx="86" cy="78" rx="30" ry="24"/><ellipse cx="86" cy="78" rx="44" ry="36"/><ellipse cx="90" cy="78" rx="76" ry="62"/></g>${tx(86,83,'R')}<circle cx="236" cy="100" r="8" fill="none" stroke="#14302e" stroke-width="3"/><path d="M236 92V32M236 32l22-8M236 44l22-8M236 56l12-4" stroke="#14302e" stroke-width="3"/>${tx(252,96,'138','start')}${tx(236,130,'25 knot')}${tx(86,160,'rapat: kencang')}`)},
+  {j:'Dari angin puting sampai gelombang Rossby',m:'Ada yang umurnya semenit, ada yang berminggu-minggu. Mirip utang.',
+   t:'Gerak atmosfer punya skala. **Mikro** kurang dari 2 km, misalnya turbulensi. **Meso** 2–2.000 km, misalnya angin laut dan badai guntur. **Sinoptik** sekitar 1.000–5.000 km, misalnya front, dan **global** lebih besar lagi, misalnya sel Hadley dan MJO.',
+   g:tb([['Mikro: detik–menit','turbulensi'],['Meso: jam–hari','badai guntur'],['Sinoptik: hari–minggu','front, siklon'],['Global: minggu lebih','Hadley, MJO']])},
+  {j:'Selimut Bumi',m:'Tanpa selimut ini, es krim nggak akan pernah meleleh. Tapi kita juga beku.',
+   t:'Permukaan Bumi memancarkan inframerah. **[[gas rumah kaca|Gas rumah kaca]]** menyerapnya lalu memancarkannya kembali. Tanpa efek ini suhu rata-rata Bumi ±**−18 °C**, bukan ±15 °C. Penyumbang alami terbesar adalah **uap air**, sedangkan penyumbang utama pemanasan akibat manusia adalah **CO₂**.',
+   g:sv(`<path d="M0 140h320v30H0z" fill="#24704f"/><path d="M0 52h320v22H0z" fill="#8fa9a3"/>${pn(50,8,86,134,'#f0ad2c')}${pn(160,134,160,82,'#b23a2e')}${pn(196,80,220,134,'#b23a2e')}${pn(270,50,290,14,'#b23a2e')}${tx(170,68,'gas rumah kaca')}${tx(22,110,'sinar','start')}${tx(250,110,'inframerah','start')}`)},
+  {j:'Kota yang susah tidur',m:'Beton itu pendendam. Panas siang dibalas malam-malam.',
+   t:'**[[pulau bahang|Pulau bahang]]** membuat kota lebih hangat daripada desa, terutama **malam hari**. Sebabnya beton menyimpan panas, [[evapotranspirasi]] sedikit, dan ada panas buangan. Solusinya ruang hijau, atap terang, dan badan air.',
+   g:sv(`<path d="M0 140h320v30H0z" fill="#8a5430"/><g fill="#4c6562"><path d="M110 70h26v70h-26zM140 44h30v96h-30zM174 60h26v80h-26z"/></g><g fill="#24704f"><circle cx="40" cy="126" r="14"/><circle cx="280" cy="126" r="14"/></g><path d="M10 96q80 0 100-46 50-50 100 0 20 46 100 46" stroke="#b23a2e" stroke-width="4" fill="none"/>${tx(36,86,'desa')}${tx(284,86,'desa')}${tx(160,160,'kota','middle','#fff')}${tx(250,30,'suhu malam')}`)}
+ ],
+ sim:['musim','schmidt'],
+ kuis:[
+  {k:'pg',q:'Penyebab utama pergantian musim adalah ...',o:['kemiringan sumbu rotasi Bumi','perubahan jarak Bumi–Matahari','rotasi Bumi','aktivitas Matahari'],e:'Bumi justru terdekat ke Matahari pada Januari, saat belahan utara musim dingin.'},
+  {k:'pg',q:'Ada 4 bulan kering dan 6 bulan basah. Q Schmidt–Ferguson dan tipenya ...',o:['66,7%; D','40%; C','150%; E','24%; B'],e:'4/6 = 66,7%, masuk rentang 60–100%, yaitu tipe D.'},
+  {k:'pilah',satu:true,q:'Jodohkan huruf Köppen dengan cirinya.',bin:['A','B','D','E'],isi:[['Tropis',0],['Gurun dan stepa',1],['Kontinental',2],['Kutub',3]],e:'A tropis, B kering, C sedang hangat, D kontinental, E kutub.'},
+  {k:'bs',q:'Penyumbang alami terbesar efek rumah kaca adalah uap air.',a:true,e:'Benar. CO₂ adalah penyumbang utama pemanasan akibat manusia.'},
+  {k:'pg',q:'Pulau bahang kota paling jelas terlihat saat ...',o:['malam cerah dan tenang','siang berangin','hujan lebat','pagi berkabut'],e:'Desa mendingin cepat, sedangkan kota melepas panas yang tersimpan.'}
+ ],
+ boss:{j:'Memperbaiki Brosur Liburan',t:'Empat brosur harus dicetak ulang sebelum pelanggan berikutnya datang. Nilai minimalnya 60%.',
+  kalah:'Brosurnya masih menyesatkan.',
+  soal:[
+   {k:'pilah',q:'Brosur 1: Musim apa di belahan selatan dan utara?',bin:['Desember','Juni'],isi:[['Utara musim dingin',0],['Selatan musim panas',0],['Matahari di 23,5° LS',0],['Utara musim panas',1],['Matahari di 23,5° LU',1]],e:'Desember Matahari di selatan, Juni di utara.'},
+   {k:'urut',q:'Brosur 2: Susun zona Junghuhn dari yang paling rendah.',isi:['Panas','Sedang','Sejuk','Dingin'],e:'Batasnya 700 m, 1.500 m, dan 2.500 m.'},
+   {k:'pg',q:'Brosur 3: Pada peta sinoptik tertulis tekanan "045". Artinya ...',o:['1004,5 hPa','904,5 hPa','1045 hPa','945,0 hPa'],e:'Kurang dari 500, jadi tambahkan 10 di depan: 1004,5 hPa.'},
+   {k:'pg',q:'Brosur 4: "Suhu rata-rata Bumi tanpa efek rumah kaca." Berapa?',o:['±−18 °C','±15 °C','±0 °C','±−90 °C'],e:'Efek rumah kaca alami membuat Bumi ±15 °C dan layak dihuni.'}
+  ],
+  menang:'Brosurnya benar semua! Pelanggan ski sekarang dikirim ke tempat yang ada saljunya.'},
+ fakta:['Iklim = rata-rata cuaca selama 30 tahun.','Köppen: A tropis, B kering, C sedang, D kontinental, E kutub.','Schmidt–Ferguson: Q = bulan kering ÷ bulan basah.','Musim disebabkan sumbu Bumi yang miring 23,5°.','Isobar rapat = angin kencang.','Tanpa efek rumah kaca: ±−18 °C.','Pulau bahang paling terasa malam hari.'],
+ lencana:{n:'Pemandu Musim',d:'Memperbaiki semua brosur liburan',w:'#b47a0c',i:'M30 22a8 8 0 100 16 8 8 0 000-16M30 10v5M30 45v5M10 30h5M45 30h5M16 16l4 4M40 40l4 4M44 16l-4 4M20 40l-4 4'}
+};

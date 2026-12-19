@@ -1,0 +1,66 @@
+Object.assign(ISTILAH,{
+ 'ion':'Atom atau molekul bermuatan listrik, misalnya Na⁺ dan Cl⁻.',
+ 'klorinitas':'Kadar klorida dalam air laut, dipakai untuk menghitung salinitas.',
+ 'konservatif':'Kadarnya hanya berubah karena pencampuran air, bukan karena makhluk hidup.',
+ 'hara':'Zat makanan bagi tumbuhan dan fitoplankton, misalnya nitrat dan fosfat.',
+ 'dekomposisi':'Penguraian sisa makhluk hidup oleh bakteri. Prosesnya memakai oksigen.',
+ 'pengasaman laut':'Turunnya pH laut karena menyerap CO₂ dari udara.',
+ 'rasio Redfield':'Perbandingan C : N : P pada plankton laut, yaitu 106 : 16 : 1.',
+ 'CCD':'Kedalaman saat kapur larut secepat pasokannya. Di bawahnya tidak ada endapan kapur.',
+ 'lisoklin':'Kedalaman tempat kapur mulai larut dengan cepat.',
+ 'radiolaria':'Plankton bercangkang silika.',
+ 'foraminifera':'Plankton atau bentos bersel satu, umumnya bercangkang kapur.'
+});
+CHAPTER.O4={
+ judul:'Sifat Kimia Air Laut',
+ cerita:{j:'Misteri cangkang yang hilang',
+  t:['Dengan peta yang sudah utuh, kapal selam turun ke dasar Pasifik. Kapten ingin menunjukkan padang cangkang putih kebanggaannya.',
+     'Tapi dasar lautnya kosong, cuma lempung merah. "Dicuri!" teriak kapten. Semua awak langsung saling curiga.',
+     'Tugasmu: jadi detektif kimia, dan temukan siapa yang melenyapkan cangkang-cangkang itu.'],
+  m:'Bukan aku. Aku bahkan nggak punya kantong.'},
+ kartu:[
+  {j:'Isi garam lautan',m:'Dua ion menguasai 85% garamnya. Sisanya jadi figuran.',
+   t:'[[ion|Ion]] terbanyak adalah **klorida (55%)** dan **natrium (30,6%)**. Setelah itu sulfat 7,7%, magnesium 3,7%, kalsium 1,2%, dan kalium 1,1%. Angka ini adalah persen dari total garam, bukan dari air lautnya.',
+   g:sv(`${[['Cl⁻',55],['Na⁺',30.6],['SO₄²⁻',7.7],['Mg²⁺',3.7],['Ca²⁺',1.2],['K⁺',1.1]].map((a,i)=>`<rect x="66" y="${8+i*26}" width="${Math.max(3,a[1]*3.5)}" height="18" fill="${['#24704f','#14708c','#f0ad2c','#8a5430','#b23a2e','#4c6562'][i]}"/>${tx(58,22+i*26,a[0],'end')}${tx(74+a[1]*3.5,22+i*26,String(a[1]).replace('.',',')+'%','start')}`).join('')}`)},
+  {j:'Resep yang sama di semua samudra',m:'Dari Aceh sampai Alaska, bumbunya sama. Cuma kuahnya yang beda encer.',
+   t:'**Prinsip Marcet/Dittmar**: perbandingan ion utama hampir sama di seluruh laut. Jadi salinitas bisa dihitung dari satu ion: **S = 1,80655 × [[klorinitas]]**. Klorinitas 19,4‰ berarti salinitasnya ±**35‰**.',
+   g:sv(`<g stroke="#14302e" stroke-width="2"><path d="M40 30h80v110H40z" fill="#14708c"/><path d="M200 30h80v110h-80z" fill="#7fb7c9"/></g>${[[40,30,7],[200,30,14]].map(a=>Array.from({length:84/a[2]|0},(_,i)=>`<circle cx="${a[0]+8+(i*.5698%1)*64}" cy="${a[1]+10+(i*.7549%1)*90}" r="3" fill="${i%3===2?'#f0ad2c':'#fff'}"/>`).join('')).join('')}${tx(80,160,'lebih asin')}${tx(240,160,'lebih encer')}${tx(160,18,'perbandingan ionnya tetap sama')}`)},
+  {j:'Ada yang cuek, ada yang sibuk',m:'Natrium nggak peduli siapa pun. Nitrat selalu diperebutkan.',
+   t:'Unsur **[[konservatif]]** seperti Na, Cl, dan Mg hanya berubah karena pencampuran. Unsur **non-konservatif** seperti [[hara]], O₂, dan CO₂ dipengaruhi makhluk hidup. Plankton memakai hara dengan **[[rasio Redfield]]** C : N : P = 106 : 16 : 1.',
+   g:tb([['Na⁺, Cl⁻, Mg²⁺','konservatif'],['Nitrat, fosfat','non-konservatif'],['O₂, CO₂','non-konservatif'],['Redfield C : N : P','106 : 16 : 1']])},
+  {j:'Oksigen yang hilang di tengah',m:'Di permukaan ramai, di dasar lumayan, di tengah sesak. Seperti gerbong kereta.',
+   t:'Di permukaan, O₂ tinggi karena atmosfer dan fotosintesis. Di ±500–1.000 m ada **lapisan minimum oksigen**, karena bakteri memakainya untuk [[dekomposisi]] tanpa ada pasokan. Di laut dalam O₂ **naik lagi**, dibawa air dingin dari kutub.',
+   g:sv(`<path d="M0 0h320v170H0z" fill="#14506e"/><path d="M0 52h320v46H0z" fill="#b23a2e" opacity=".5"/><path d="M250 8q-4 30-120 44-60 14-48 34 12 24 90 34 30 12 34 44" stroke="#fff" stroke-width="4" fill="none"/>${tx(262,22,'O₂','start','#fff')}${tx(308,80,'±500–1.000 m','end','#fff')}${tx(12,150,'laut dalam','start','#fff')}`)},
+  {j:'Hara: kebalikannya',m:'Makanannya di bawah, cahayanya di atas. Hidup memang soal jarak.',
+   t:'Nitrat dan fosfat **rendah** di permukaan karena diserap fitoplankton, lalu **tinggi** di bawah karena dekomposisi. Silikat terus naik makin ke dalam. Itulah sebabnya daerah [[upwelling]] sangat subur. Gas lebih mudah larut di air yang **dingin**, tawar, dan bertekanan tinggi.',
+   g:tb([['O₂','tinggi, minimum, naik'],['Nitrat, fosfat','rendah, maksimum, tinggi'],['Silikat','terus naik'],['CO₂ total','rendah, naik, tinggi'],['Na⁺, Cl⁻','hampir seragam']])},
+  {j:'Laut yang makin asam',m:'Laut menampung CO₂ kita tanpa mengeluh. Cangkang kerang yang mengeluh.',
+   t:'pH laut ±**8,1**, dijaga sistem penyangga karbonat. Saat CO₂ bertambah, H⁺ naik dan ion karbonat **berkurang**. Akibatnya cangkang kapur makin sulit dibentuk. Inilah **[[pengasaman laut]]**, dan pH sudah turun ±0,1 sejak praindustri.',
+   g:al(['CO₂ di udara naik','Larut ke laut','H⁺ naik, karbonat turun','Cangkang sulit dibentuk'])},
+  {j:'Garis salju di bawah laut',m:'Puncaknya putih, lembahnya tidak. Persis pegunungan, tapi basah.',
+   t:'Kapur lebih mudah larut di air **dingin**, bertekanan tinggi, dan kaya CO₂. Pada **[[lisoklin]]** ia mulai larut cepat. Pada **[[CCD]]**, pelarutan sama dengan pasokan, sehingga di bawahnya **tidak ada** endapan kapur. Puncak punggungan jadi putih, lembah dalamnya tidak.',
+   g:sv(`<path d="M0 0h320v170H0z" fill="#14506e"/><path d="M0 150l60-20 50-80 24 18 22-30 60 92 44-14 60 30v24H0z" fill="#8a5430"/><path d="M85 90l25-40 24 18 22-30 34 52z" fill="#fff"/><path d="M0 92h320" stroke="#f0ad2c" stroke-width="2" stroke-dasharray="6 4"/>${tx(308,84,'CCD ±4.500 m','end','#fff')}${tx(230,30,'kapur putih','middle','#fff')}${tx(250,114,'tanpa kapur','start','#fff')}`)},
+  {j:'Pasifik lawan Atlantik',m:'Air Pasifik lebih tua dan lebih pahit pengalamannya.',
+   t:'CCD di **Atlantik** lebih dalam (±5.000 m), di **Pasifik** lebih dangkal (±4.200–4.500 m). Sebabnya air dalam Pasifik sudah tua dan kaya CO₂. Di bawah CCD yang tersisa adalah [[ooze]] **silikaan**, misalnya dari [[radiolaria]], atau lempung abisal.',
+   g:sv(`<path d="M0 10h156v160H0zM164 10h156v160H164z" fill="#14506e"/><path d="M0 104h156" stroke="#f0ad2c" stroke-width="4"/><path d="M164 124h156" stroke="#f0ad2c" stroke-width="4"/>${tx(78,34,'Pasifik','middle','#fff')}${tx(242,34,'Atlantik','middle','#fff')}${tx(78,94,'±4.200–4.500 m','middle','#fff')}${tx(242,114,'±5.000 m','middle','#fff')}${tx(78,146,'silika, lempung','middle','#fff')}${tx(242,152,'silika, lempung','middle','#fff')}`)}
+ ],
+ sim:['ccd','profil'],
+ kuis:[
+  {k:'pg',q:'Contoh air memiliki klorinitas 19,4‰. Salinitasnya ±...',o:['35‰','19,4‰','30‰','38‰'],e:'1,80655 × 19,4 = 35,0.'},
+  {k:'pg',q:'Lapisan minimum oksigen terjadi di kedalaman menengah karena ...',o:['dekomposisi tanpa pasokan O₂','fotosintesis sangat tinggi','suhunya terlalu rendah','tekanan mendesak gas keluar'],e:'Bakteri memakai O₂, sedangkan atmosfer dan fotosintesis tidak menjangkau.'},
+  {k:'pilah',satu:true,q:'Konservatif atau non-konservatif?',bin:['Konservatif','Non-konservatif'],isi:[['Natrium',0],['Klorida',0],['Nitrat',1],['Oksigen',1]],e:'Yang non-konservatif dipakai atau dihasilkan makhluk hidup.'},
+  {k:'bs',q:'Gas lebih mudah larut di air yang hangat.',a:false,e:'Sebaliknya, gas lebih mudah larut di air dingin.'},
+  {k:'pg',q:'Di bawah CCD, sedimen yang mungkin ditemukan adalah ...',o:['ooze radiolaria','ooze foraminifera','terumbu karang','batuan kapur'],e:'Radiolaria bercangkang silika, sehingga tidak larut seperti kalsit.'}
+ ],
+ boss:{j:'Mengungkap Pencuri Cangkang',t:'Empat petunjuk terakhir sebelum kamu menunjuk pelakunya. Nilai minimalnya 60%.',
+  kalah:'Pelakunya masih bebas.',
+  soal:[
+   {k:'urut',q:'Petunjuk 1: Susun ion laut dari yang paling banyak.',isi:['Klorida','Natrium','Sulfat','Magnesium'],e:'55%, 30,6%, 7,7%, dan 3,7% dari total garam.'},
+   {k:'pilah',q:'Petunjuk 2: Larut atau bertahan di dasar Pasifik sedalam 5.500 m?',bin:['Larut','Bertahan'],isi:[['Cangkang foraminifera',0],['Kalsit',0],['Cangkang radiolaria',1],['Lempung abisal',1]],e:'5.500 m berada di bawah CCD Pasifik, jadi semua yang berbahan kapur larut.'},
+   {k:'pg',q:'Petunjuk 3: Mengapa CCD Pasifik lebih dangkal daripada Atlantik?',o:['Air dalamnya tua dan kaya CO₂','Airnya lebih hangat','Salinitasnya nol','Planktonnya tidak punya cangkang'],e:'Air dalam yang tua mengumpulkan CO₂ dari dekomposisi, sehingga lebih melarutkan kapur.'},
+   {k:'pg',q:'Petunjuk 4: CO₂ di udara terus naik. Apa yang terjadi pada ion karbonat di laut?',o:['Berkurang','Bertambah','Tetap','Berubah menjadi natrium'],e:'CO₂ menambah H⁺ yang mengikat karbonat, jadi cangkang kapur makin sulit dibentuk.'}
+  ],
+  menang:'Kasus selesai: pelakunya CCD! Tidak ada yang mencuri, cangkangnya larut. Kapten minta maaf ke semua awak.'},
+ fakta:['Ion terbanyak: klorida 55%, natrium 30,6%.','Salinitas = 1,80655 × klorinitas.','Perbandingan ion utama hampir sama di seluruh laut.','Oksigen minimum di ±500–1.000 m.','Redfield C : N : P = 106 : 16 : 1.','Di bawah CCD (±4.500 m) tidak ada endapan kapur.','CO₂ naik, pH turun, cangkang sulit terbentuk.'],
+ lencana:{n:'Detektif Kimia Laut',d:'Memecahkan misteri cangkang hilang',w:'#4c6562',i:'M24 12h12M27 12v12L16 44h28L33 24V12M21 36h18'}
+};

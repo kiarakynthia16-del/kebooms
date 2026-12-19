@@ -1,0 +1,68 @@
+Object.assign(ISTILAH,{
+ 'salinitas':'Banyaknya garam terlarut per kg air laut. Rata-rata ±35‰ (psu).',
+ 'lapisan campuran':'Lapisan laut paling atas yang suhunya seragam karena diaduk angin.',
+ 'haloklin':'Lapisan tempat salinitas berubah tajam terhadap kedalaman.',
+ 'piknoklin':'Lapisan tempat densitas naik cepat. Menghambat percampuran air atas dan bawah.',
+ 'brine rejection':'Keluarnya garam saat air laut membeku, sehingga air di sekitarnya makin asin.',
+ 'kanal SOFAR':'Lapisan ±1.000 m tempat suara merambat paling lambat dan terperangkap, sehingga terdengar sangat jauh.',
+ 'eufotik':'Zona laut yang cukup cahaya untuk fotosintesis.',
+ 'cakram Secchi':'Piringan hitam-putih yang diturunkan ke air untuk mengukur kecerahan.',
+ 'CTD':'Alat pengukur konduktivitas, suhu, dan kedalaman air laut.',
+ 'echosounder':'Alat pengukur kedalaman dengan pantulan suara.'
+});
+CHAPTER.O1={
+ judul:'Sifat Fisik Air Laut',
+ cerita:{j:'Mendarat di tempat yang basah',
+  t:['Perjalanan pulang dari angkasa berakhir dengan bunyi "byur". Roketmu mendarat di tengah samudra, dan untungnya mengapung.',
+     'Sebuah kapal selam kuning muncul. Kaptennya berseru, "Kebetulan! Juru ukurku mabuk laut. Kamu bisa membaca termometer, kan?"',
+     'Tugasmu: kenali suhu, garam, dan densitas air laut supaya kapal selam ini bisa menyelam dengan aman.'],
+  m:'Aku bisa menggulung diri jadi pelampung. Teorinya begitu.'},
+ kartu:[
+  {j:'Laut itu berlapis',m:'Atasnya hangat, bawahnya dingin. Persis es teh yang belum diaduk.',
+   t:'**[[lapisan campuran|Lapisan campuran]]** (0–±100 m) suhunya seragam karena diaduk angin. Di bawahnya ada **[[termoklin]]** (±100–1.000 m), tempat suhu turun tajam. Lebih dalam lagi suhunya 0–4 °C. Di kutub hampir tidak ada termoklin permanen.',
+   g:sv(`<path d="M0 20h320v26H0z" fill="#7fb7c9"/><path d="M0 46h320v54H0z" fill="#14708c"/><path d="M0 100h320v70H0z" fill="#14506e"/><path d="M270 20v26q-4 40-120 54-40 10-44 66" stroke="#f0ad2c" stroke-width="4" fill="none"/>${tx(10,38,'lapisan campuran','start')}${tx(10,78,'termoklin','start','#fff')}${tx(310,140,'lapisan dalam','end','#fff')}${tx(270,14,'suhu')}`)},
+  {j:'Tekanan di bawah sana',m:'Tiap 10 meter, ada satu atmosfer baru yang ikut duduk di pundakmu.',
+   t:'Tekanan naik ±**1 atm tiap 10 m**. Di kedalaman 3.000 m, airnya menekan ±300 atm, ditambah 1 atm dari udara menjadi ±**301 atm**. Titik beku air laut (35 psu) adalah **−1,9 °C**, lebih rendah daripada air tawar.',
+   g:tb([['Permukaan','1 atm'],['10 m','2 atm'],['100 m','11 atm'],['3.000 m','301 atm']])},
+  {j:'Seasin apa laut itu?',m:'35 gram garam per kilo. Jangan dijadikan kuah bakso.',
+   t:'**[[salinitas|Salinitas]]** rata-rata ±**35‰**. Tertinggi di subtropis (20–30°) karena penguapan melebihi hujan. Lebih rendah di ekuator yang banyak hujan, dan di kutub yang esnya mencair. Laut Merah ±40‰, Laut Baltik kurang dari 10‰.',
+   g:sv(`${sb('lintang','salinitas')}<path d="M44 124q26-8 42-46 14-34 34-24 24 8 56 24 32-16 56-24 20-10 34 24 16 38 42 46" stroke="#14708c" stroke-width="4" fill="none"/>${tx(122,44,'subtropis')}${tx(232,44,'subtropis')}${tx(176,100,'ekuator')}${tx(58,140,'kutub','start')}${tx(306,140,'kutub','end')}`)},
+  {j:'Siapa yang tenggelam?',m:'Dingin dan asin langsung ke dasar. Mirip komentar di internet.',
+   t:'**[[densitas|Densitas]]** naik kalau suhu **turun**, salinitas **naik**, atau tekanan naik. Jadi air terberat adalah yang **dingin dan asin**. Saat air laut membeku, garamnya tertinggal di air ([[brine rejection]]), sehingga airnya makin berat.',
+   g:sv(`<path d="M0 10h320v160H0z" fill="#14708c"/><rect x="26" y="26" width="112" height="40" rx="8" fill="#f0ad2c"/><rect x="180" y="104" width="112" height="40" rx="8" fill="#14506e" stroke="#fff"/>${tx(82,50,'hangat, tawar')}${tx(236,128,'dingin, asin','middle','#fff')}${pn(82,92,82,72,'#fff')}${pn(236,72,236,98,'#fff')}${tx(82,112,'mengapung','middle','#fff')}${tx(236,62,'tenggelam','middle','#fff')}`)},
+  {j:'Keluarga -klin',m:'Termo, halo, pikno. Bukan nama grup musik, tapi boleh juga.',
+   t:'Akhiran *-klin* berarti berubah tajam. **[[termoklin|Termoklin]]** untuk suhu, **[[haloklin]]** untuk salinitas, dan **[[piknoklin]]** untuk densitas. Piknoklin menghambat air atas dan bawah bercampur. Di laut terbuka suhu lebih menentukan densitas, di kutub dan estuari salinitas yang menentukan.'.replace(/\*(-klin)\*/,'<i>$1</i>'),
+   g:tb([['Termoklin','suhu'],['Haloklin','salinitas'],['Piknoklin','densitas'],['Laut terbuka','ditentukan suhu'],['Kutub, estuari','ditentukan salinitas']])},
+  {j:'Mengukur kedalaman dengan suara',m:'Teriak, tunggu gemanya, hitung. Versi canggihnya pakai alat.',
+   t:'**[[echosounder|Echosounder]]** mengirim suara lalu menunggu gemanya: **d = v × t ÷ 2**, dengan v ≈ 1.500 m/s. Dibagi dua karena suaranya bolak-balik. Gema 4 detik berarti kedalamannya 1.500 × 4 ÷ 2 = **3.000 m**.',
+   g:sv(`<path d="M0 40h320v130H0z" fill="#14708c"/><path d="M0 170v-20q80-26 160-12t160-8v40z" fill="#8a5430"/><path d="M110 26h100l-16 24h-68z" fill="#b23a2e"/>${pn(146,54,146,134,'#fff')}${pn(174,134,174,54,'#f0ad2c')}${tx(136,98,'pergi','end','#fff')}${tx(184,98,'pulang','start','#fff')}`)},
+  {j:'Jalan tol suara',m:'Paus bisa menelepon jauh tanpa pulsa. Iri, ya?',
+   t:'Suara lebih cepat kalau suhu, [[salinitas]], atau tekanan naik. Di ±1.000 m kecepatannya **minimum** dan terbentuklah **[[kanal SOFAR]]**. Suara selalu membelok ke arah yang lebih lambat, jadi ia terperangkap di sana dan merambat sangat jauh.',
+   g:sv(`<path d="M0 0h320v170H0z" fill="#14708c"/><path d="M0 64h320v40H0z" fill="#14506e"/><path d="M60 10q-50 50-40 74 8 30 60 80" stroke="#f0ad2c" stroke-width="3" fill="none"/><path d="M110 84q24-30 48 0t48 0 48 0 48 0" stroke="#fff" stroke-width="3" fill="none"/>${tx(80,26,'kecepatan','start','#fff')}${tx(206,130,'suara terperangkap','middle','#fff')}${tx(206,50,'±1.000 m','middle','#fff')}`)},
+  {j:'Biru, hijau, dan gelap',m:'Makin dalam, makin gelap. Baju merahmu pun jadi hitam.',
+   t:'Laut tampak **biru** karena cahaya merah terserap lebih dulu. **Hijau** berarti banyak fitoplankton, **cokelat** berarti sedimen. Zona **[[eufotik]]** sampai ±200 m cukup cahaya untuk fotosintesis. Kecerahan diukur dengan **[[cakram Secchi]]**.',
+   g:sv(`<path d="M0 0h320v56H0z" fill="#7fb7c9"/><path d="M0 56h320v56H0z" fill="#14506e"/><path d="M0 112h320v58H0z" fill="#0b1a20"/><g stroke-width="5"><path d="M220 0v22" stroke="#b23a2e"/><path d="M240 0v44" stroke="#f0ad2c"/><path d="M260 0v74" stroke="#24704f"/><path d="M280 0v104" stroke="#a9cdf0"/></g>${tx(12,34,'eufotik 0–200 m','start')}${tx(12,88,'disfotik 200–1.000 m','start','#fff')}${tx(12,146,'afotik, gelap total','start','#fff')}`)},
+  {j:'Laut si penyimpan panas',m:'Laut lambat panas, lambat dingin. Contoh kestabilan emosi.',
+   t:'Kapasitas panas air laut ±**4 kali udara**. Akibatnya daerah pantai punya suhu yang lebih stabil. Laut juga menyerap lebih dari **90%** kelebihan panas pemanasan global. Alat andalan pengukurnya **[[CTD]]**, dan **Argo float** yang mengukur otomatis sampai 2.000 m.',
+   g:tb([['CTD','salinitas, suhu, kedalaman'],['Botol Niskin','contoh air'],['Cakram Secchi','kecerahan'],['Refraktometer','salinitas'],['Argo float','profil 0–2.000 m']])}
+ ],
+ sim:['densitas','sonar'],
+ kuis:[
+  {k:'pg',q:'Air laut yang paling berat adalah air yang ...',o:['dingin dan asin','hangat dan asin','dingin dan tawar','hangat dan tawar'],e:'Densitas naik bila suhu turun dan salinitas naik.'},
+  {k:'pg',q:'Gema kembali setelah 1,2 detik, v = 1.500 m/s. Kedalaman lautnya ...',o:['900 m','1.800 m','750 m','450 m'],e:'1.500 × 1,2 ÷ 2 = 900 m.'},
+  {k:'pilah',satu:true,q:'Jodohkan lapisan dengan yang berubah tajam di sana.',bin:['Suhu','Salinitas','Densitas'],isi:[['Termoklin',0],['Haloklin',1],['Piknoklin',2]],e:'Termo = panas, halo = garam, pikno = rapat.'},
+  {k:'bs',q:'Salinitas permukaan laut tertinggi ada di ekuator karena paling panas.',a:false,e:'Di ekuator banyak hujan. Yang tertinggi di lintang 20–30°, yang cerah dan kering.'},
+  {k:'pg',q:'Laut tampak biru terutama karena ...',o:['cahaya merah terserap lebih dulu','garamnya berwarna biru','dasar lautnya biru','banyak fitoplankton'],e:'Biru menembus paling dalam lalu dihamburkan kembali. Fitoplankton justru membuatnya hijau.'}
+ ],
+ boss:{j:'Izin Menyelam Pertama',t:'Kapten menguji empat hal sebelum palka ditutup. Nilai minimalnya 60%.',
+  kalah:'Palkanya belum boleh ditutup.',
+  soal:[
+   {k:'urut',q:'Ujian 1: Susun lapisan suhu laut tropis dari permukaan.',isi:['Lapisan campuran','Termoklin','Lapisan dalam'],e:'0–±100 m, ±100–1.000 m, lalu di bawahnya.'},
+   {k:'pilah',q:'Ujian 2: Menaikkan atau menurunkan salinitas?',bin:['Menaikkan','Menurunkan'],isi:[['Penguapan',0],['Pembentukan es laut',0],['Hujan',1],['Air sungai',1],['Es mencair',1]],e:'Garam tertinggal saat air menguap atau membeku, dan menjadi encer saat air tawar masuk.'},
+   {k:'pg',q:'Ujian 3: Kapal selam turun ke 3.000 m. Tekanan totalnya ±...',o:['301 atm','30 atm','3.000 atm','31 atm'],e:'3.000 ÷ 10 = 300 atm dari air, ditambah 1 atm udara.'},
+   {k:'pg',q:'Ujian 4: Di kedalaman berapa suara merambat paling lambat dan terperangkap?',o:['±1.000 m','±10 m','±100 m','±5.000 m'],e:'Di kanal SOFAR. Di atasnya suhu mendominasi, di bawahnya tekanan.'}
+  ],
+  menang:'Palka ditutup, lampu menyala. Selamat datang di dunia bawah laut, juru ukur!'},
+ fakta:['Termoklin ±100–1.000 m: suhu turun tajam.','Tekanan naik ±1 atm tiap 10 m.','Salinitas rata-rata ±35‰, tertinggi di subtropis.','Air terberat: dingin dan asin.','Kedalaman = v × t ÷ 2, v ≈ 1.500 m/s.','Kanal SOFAR di ±1.000 m.','Laut menyerap lebih dari 90% kelebihan panas.'],
+ lencana:{n:'Juru Ukur Laut',d:'Lolos ujian menyelam pertama',w:'#14708c',i:'M12 34h30a8 8 0 000-14H24q-12 2-12 14M26 20v-7h8v7M46 22v12M22 27h.1M31 27h.1'}
+};
